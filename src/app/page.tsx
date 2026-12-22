@@ -258,6 +258,10 @@ export default function Home() {
         <div className="masterplan-gallery" aria-hidden="true">
           {masterplanViews.map((view) => <Image className={masterplanView === view.id ? "is-active" : ""} key={view.id} src={view.image} alt="" fill priority={view.id === "complete"} quality={100} unoptimized sizes="100vw" />)}
         </div>
+        <details className="masterplan-image-info">
+          <summary aria-label="About the masterplan reference image">i</summary>
+          <div><b>This is a reference image</b><span>For visual reference only.</span></div>
+        </details>
         <div className="masterplan-wash" />
         <header className="site-header">
           <a className="brand desktop-brand" href="#masterplan"><span>M</span><b>Marietta Muse</b></a>
@@ -325,6 +329,10 @@ export default function Home() {
         </section>
         {sitePlanOpen && <div className="site-plan-lightbox" role="dialog" aria-modal="true" aria-label="Detailed site plan">
           <button className="site-plan-lightbox-close" type="button" onClick={() => setSitePlanOpen(false)}>Close <X size={15} /></button>
+          <details className="site-plan-lightbox-info">
+            <summary aria-label="About the site plan reference image">i</summary>
+            <div><b>This is a reference image</b><span>For visual reference only.</span></div>
+          </details>
           <Image src="/media/site-plan.png" alt="Detailed site plan of the Marietta Muse community" width={4096} height={3151} quality={100} sizes="96vw" />
         </div>}
 
@@ -334,7 +342,7 @@ export default function Home() {
             <div className="residence-shade" />
             <details className="residence-info">
               <summary aria-label="About the cottage exterior">i</summary>
-              <div><b>Private outdoor edge</b><span>A quieter place to settle in, with room to step outside.</span></div>
+              <div><b>This is a reference image</b><span>For visual reference only.</span></div>
             </details>
             <div className="residence-copy"><div className="section-kicker light">Your own retreat</div><h2>A little space<br />to call yours.</h2><p>Thoughtful proportions, a private outdoor edge and everything you need—nothing you do not.</p><Link href="/cottages">Discover the cottages <ArrowUpRight size={14} /></Link></div>
           </article>
@@ -343,7 +351,7 @@ export default function Home() {
             <div className="residence-shade" />
             <details className="residence-info">
               <summary aria-label="About the cottage interior">i</summary>
-              <div><b>Made for living</b><span>Warm materials and natural light give everyday moments more room.</span></div>
+              <div><b>This is a reference image</b><span>For visual reference only.</span></div>
             </details>
             <div className="residence-copy"><div className="section-kicker light">Made for living</div><h2>Small footprint.<br />Full feeling.</h2><p>Natural textures and light-filled rooms make space for the moments that matter.</p><Link href="/cottages">Explore rentals <ArrowUpRight size={14} /></Link></div>
           </article>

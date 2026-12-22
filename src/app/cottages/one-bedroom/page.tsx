@@ -49,7 +49,7 @@ export default function OneBedroomPage() {
         </picture>
         <details className="cottage-visual-info">
           <summary aria-label="About the one-bedroom reference image">i</summary>
-          <div><b>Reference image</b><span>Visual reference for the one-bedroom cottage layout.</span></div>
+          <div><b>This is a reference image</b><span>For visual reference only.</span></div>
         </details>
 
         <aside className="one-bedroom-facts" aria-label="One-bedroom cottage facts">
