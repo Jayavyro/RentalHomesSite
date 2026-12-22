@@ -50,6 +50,7 @@ export default function Home() {
   const [cottageTransition, setCottageTransition] = useState(false);
   const [lifestyleStage, setLifestyleStage] = useState<LifestyleStage>("idle");
   const [lifestyleSlide, setLifestyleSlide] = useState(0);
+  const [sitePlanOpen, setSitePlanOpen] = useState(false);
 
   const revealMasterplan = useCallback(() => {
     activeMomentRef.current = -1;
@@ -307,10 +308,17 @@ export default function Home() {
             <div className="site-plan-stat"><strong>Rooted</strong><span>in the natural<br />landscape</span></div>
           </div>
           <div className="site-plan-frame">
-            <Image src="/media/site-plan.png" alt="Detailed site plan of the Marietta Muse community" width={4096} height={3151} quality={95} sizes="100vw" />
+            <button className="site-plan-trigger" type="button" onClick={() => setSitePlanOpen(true)} aria-label="Open detailed site plan">
+              <Image src="/media/site-plan.png" alt="Detailed site plan of the Marietta Muse community" width={4096} height={3151} quality={95} sizes="100vw" />
+              <span>Open plan</span>
+            </button>
             <div className="plan-key"><span><i /> Cottages</span><span><i /> Community spaces</span><span><i /> Open nature</span></div>
           </div>
         </section>
+        {sitePlanOpen && <div className="site-plan-lightbox" role="dialog" aria-modal="true" aria-label="Detailed site plan">
+          <button className="site-plan-lightbox-close" type="button" onClick={() => setSitePlanOpen(false)}>Close <X size={15} /></button>
+          <Image src="/media/site-plan.png" alt="Detailed site plan of the Marietta Muse community" width={4096} height={3151} quality={100} sizes="96vw" />
+        </div>}
 
         <section className="residence-grid" id="rentals">
           <article className="residence-card">
@@ -331,7 +339,7 @@ export default function Home() {
             <div className="section-kicker">Marietta, Oklahoma</div>
             <h2>Close to nature.<br /><em>Connected to life.</em></h2>
             <p>A quiet landscape, a close-knit community and an easier rhythm—rooted in southern Oklahoma.</p>
-            <a className="location-link" href="https://maps.google.com/?q=Marietta,Oklahoma" target="_blank" rel="noreferrer">View location <ArrowRight size={14} /></a>
+            <Link className="location-link" href="/location">View location <ArrowRight size={14} /></Link>
           </div>
           <article className="winstar-card">
             <span className="winstar-tag">Nearby · Thackerville, OK</span>

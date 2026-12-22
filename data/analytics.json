@@ -232,7 +232,7 @@
     "sess_mwx9jjow_zcc2y": {
       "sessionId": "sess_mwx9jjow_zcc2y",
       "firstSeen": "2026-11-26T08:00:57.465Z",
-      "lastSeen": "2026-12-22T13:03:56.201Z",
+      "lastSeen": "2026-12-22T13:12:59.620Z",
       "referrer": "Direct",
       "sourceLabel": "Direct",
       "landingPage": "/",
@@ -706,6 +706,69 @@
           "type": "page_view",
           "path": "/",
           "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797944983926_6uib",
+          "timestamp": "2026-12-22T13:09:43.926Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Open plan\""
+        },
+        {
+          "id": "evt_1797945009498_evw9",
+          "timestamp": "2026-12-22T13:10:09.497Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Close\""
+        },
+        {
+          "id": "evt_1797945028675_p6vd",
+          "timestamp": "2026-12-22T13:10:28.675Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"View location\""
+        },
+        {
+          "id": "evt_1797945064572_8ci0",
+          "timestamp": "2026-12-22T13:11:04.572Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797945065296_wlo6",
+          "timestamp": "2026-12-22T13:11:05.296Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797945067099_6y4k",
+          "timestamp": "2026-12-22T13:11:07.099Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Full plan\""
+        },
+        {
+          "id": "evt_1797945069064_uqvu",
+          "timestamp": "2026-12-22T13:11:09.064Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797945151539_qmfi",
+          "timestamp": "2026-12-22T13:12:31.539Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797945179620_vzag",
+          "timestamp": "2026-12-22T13:12:59.620Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
         }
       ],
       "submittedLeadIds": []
