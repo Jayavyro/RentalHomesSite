@@ -266,7 +266,7 @@ export default function Home() {
         <header className="site-header">
           <a className="brand desktop-brand" href="#masterplan"><span>M</span><b>Marietta Muse</b></a>
           <a className="brand mobile-brand" href="#masterplan"><span>M</span><b>Marietta Muse</b></a>
-          <SiteNav designHref="#vision" rentalsHref="#rentals" active="design" />
+          <SiteNav designHref="#vision" rentalsHref="/cottages" active="design" />
           <div className="plan-switcher" role="group" aria-label="Choose a master plan view">
             <span>A simpler tomorrow</span>
             <div>{masterplanViews.map((view) => <button className={masterplanView === view.id ? "is-active" : ""} type="button" key={view.id} onClick={() => setMasterplanView(view.id)} aria-pressed={masterplanView === view.id}>{view.label}</button>)}</div>
@@ -275,7 +275,7 @@ export default function Home() {
         </header>
         <div className={`mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
           <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
-          <nav aria-label="Mobile navigation"><a href="#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</a><a href="#rentals" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</a><Link href="/location" onClick={() => setMobileMenuOpen(false)}><span>03</span>Location</Link><Link href="/contact" onClick={() => setMobileMenuOpen(false)}><span>04</span>Contact</Link></nav>
+          <nav aria-label="Mobile navigation"><a href="#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</a><Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</Link><Link href="/location" onClick={() => setMobileMenuOpen(false)}><span>03</span>Location</Link><Link href="/contact" onClick={() => setMobileMenuOpen(false)}><span>04</span>Contact</Link></nav>
           <p>Marietta, Oklahoma<br />A simpler tomorrow</p>
         </div>
         <div className="masterplan-copy"><div className="eyebrow">The masterplan <span>· {masterplanViews.find((view) => view.id === masterplanView)?.label}</span></div><h2>Designed for <em>belonging.</em></h2><p>A collection of modern cottages, connected by nature and crafted for a richer everyday.</p><a className="outline-link" href="#vision">Explore design &amp; layout <ArrowDown size={14} /></a></div>

@@ -76,7 +76,7 @@ export default function CottagesPage() {
 
         <header className="cottage-header">
           <button className="cottage-brand" type="button" onClick={returnToMasterplan} aria-label="Return to the master plan"><span>M</span><b>Marietta Muse</b></button>
-          <SiteNav className="cottage-desktop-nav" rentalsHref="#plan" active="rentals" />
+          <SiteNav className="cottage-desktop-nav" rentalsHref="/cottages" active="rentals" />
           <a href="mailto:hello@mariettamuse.com">Enquire <ArrowUpRight size={13} /></a>
           <button className="cottage-hamburger" type="button" aria-label="Open cottage navigation" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><Menu size={17} strokeWidth={1.5} /></button>
         </header>
@@ -85,7 +85,7 @@ export default function CottagesPage() {
           <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
           <nav aria-label="Cottage navigation">
             <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</Link>
-            <a href="#plan" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</a>
+          <Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</Link>
             <Link href="/location" onClick={() => setMobileMenuOpen(false)}><span>03</span>Location</Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)}><span>04</span>Contact</Link>
           </nav>
