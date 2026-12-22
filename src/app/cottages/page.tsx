@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./cottages.module.css";
 import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronDown, House, Menu, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -82,10 +83,10 @@ export default function CottagesPage() {
         <div className={`mobile-menu cottage-mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
           <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
           <nav aria-label="Cottage navigation">
-            <a href="#exterior" onClick={() => setMobileMenuOpen(false)}><span>01</span>Outside in</a>
-            <a href="#plan" onClick={() => setMobileMenuOpen(false)}><span>02</span>The plan</a>
-            <a href="#craft" onClick={() => setMobileMenuOpen(false)}><span>03</span>Materials</a>
-            <a href="mailto:hello@mariettamuse.com"><span>04</span>Enquire</a>
+            <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</Link>
+            <a href="#plan" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</a>
+            <Link href="/location" onClick={() => setMobileMenuOpen(false)}><span>03</span>Location</Link>
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)}><span>04</span>Contact</Link>
           </nav>
           <p>Marietta, Oklahoma<br />The cottage collection</p>
         </div>

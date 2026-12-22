@@ -6,15 +6,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Droplets, House, MapPin, Menu, Play, X } from "lucide-react";
 import SiteNav from "./components/SiteNav";
+import EnquiryForm from "./components/EnquiryForm";
 
 type Phase = "loading" | "film" | "reveal" | "masterplan";
-type MasterplanView = "phase-one" | "complete" | "original";
+type MasterplanView = "phase-one" | "complete";
 type LifestyleStage = "idle" | "entering" | "film" | "still";
 
 const masterplanViews: { id: MasterplanView; label: string; image: string }[] = [
   { id: "phase-one", label: "Phase 1", image: "/media/masterplan-phase-1.jpg" },
   { id: "complete", label: "Full plan", image: "/media/masterplan-new.jpg" },
-  { id: "original", label: "Original", image: "/media/masterplan-aerial.jpg" },
 ];
 
 const lifestyleSlides = [
@@ -117,7 +117,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (phase !== "masterplan" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (phase !== "masterplan" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 760px)").matches) return;
     const timer = window.setInterval(() => {
       setMasterplanView((current) => {
         const currentIndex = masterplanViews.findIndex((view) => view.id === current);
@@ -353,18 +353,12 @@ export default function Home() {
             <p>Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Muse.</p>
             <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
           </div>
-          <form className="contact-form" action="mailto:hello@mariettamuse.com" method="post" encType="text/plain">
-            <label><span>Your name</span><input type="text" name="name" autoComplete="name" placeholder="Full name" required /></label>
-            <label><span>Email address</span><input type="email" name="email" autoComplete="email" placeholder="you@example.com" required /></label>
-            <label><span>I&apos;m interested in</span><select name="interest" defaultValue=""><option value="" disabled>Select an option</option><option>Rental availability</option><option>Cottage designs</option><option>Location and visits</option><option>Something else</option></select></label>
-            <label className="message-field"><span>Your message</span><textarea name="message" placeholder="Tell us what you would like to know" rows={4} required /></label>
-            <button type="submit">Send enquiry <ArrowUpRight size={15} /></button>
-          </form>
+          <EnquiryForm variant="home" formSource="Home Masterplan Form (/#contact)" pagePath="/#contact" />
         </section>
 
         <footer className="closing-section">
           <div className="closing-top"><div><div className="section-kicker light"><span>Marietta Muse</span> Oklahoma</div><h2>Come home<br />to <em>a little more.</em></h2></div><a className="contact-pill" href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={16} /></a></div>
-          <nav className="footer-sitemap" aria-label="Sitemap"><a href="#masterplan">Design &amp; Layout</a><a href="#rentals">Rentals</a><Link href="/location">Location</Link><Link href="/contact">Contact</Link><a href="/login">Login</a></nav>
+          <nav className="footer-sitemap" aria-label="Sitemap"><a href="#masterplan">Design &amp; Layout</a><a href="#rentals">Rentals</a><Link href="/location">Location</Link><Link href="/contact">Contact</Link><Link href="/login">Login</Link></nav>
           <div className="closing-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
         </footer>
       </div>

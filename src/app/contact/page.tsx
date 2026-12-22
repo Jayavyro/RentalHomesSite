@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import SiteNav from "../components/SiteNav";
 import MobileSiteNav from "../components/MobileSiteNav";
+import EnquiryForm from "../components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact · Marietta Muse",
@@ -55,40 +56,7 @@ export default function ContactPage() {
           </ul>
         </div>
 
-        <form className="cp-form" action="mailto:hello@mariettamuse.com" method="post" encType="text/plain" aria-label="Contact form">
-          <h2>Send an enquiry</h2>
-          <div className="cp-row">
-            <label htmlFor="name">
-              <span>Your name</span>
-              <input id="name" type="text" name="name" autoComplete="name" placeholder="Full name" required />
-            </label>
-            <label htmlFor="email">
-              <span>Email address</span>
-              <input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" required />
-            </label>
-          </div>
-          <label htmlFor="phone">
-            <span>Phone (optional)</span>
-            <input id="phone" type="tel" name="phone" autoComplete="tel" placeholder="(555) 000-0000" />
-          </label>
-          <label htmlFor="interest">
-            <span>I’m interested in</span>
-            <select id="interest" name="interest" defaultValue="" required>
-              <option value="" disabled>Select an option</option>
-              <option>Rental availability</option>
-              <option>Cottage designs</option>
-              <option>Location and visits</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label htmlFor="message">
-            <span>Your message</span>
-            <textarea id="message" name="message" rows={5} placeholder="Tell us what you would like to know" required />
-          </label>
-          <button type="submit">
-            Send enquiry <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
-        </form>
+        <EnquiryForm variant="contact" formSource="Contact Page (/contact)" pagePath="/contact" />
       </section>
 
       <footer className="location-footer">

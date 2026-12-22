@@ -22,10 +22,10 @@ export default function OneBedroomPage() {
       <div className={`mobile-menu cottage-mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
         <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
         <nav aria-label="One-bedroom navigation">
-          <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; layout</Link>
-          <Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Cottages</Link>
+          <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</Link>
+          <Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</Link>
           <Link href="/location" onClick={() => setMobileMenuOpen(false)}><span>03</span>Location</Link>
-          <a href="mailto:hello@mariettamuse.com"><span>04</span>Enquire</a>
+          <Link href="/contact" onClick={() => setMobileMenuOpen(false)}><span>04</span>Contact</Link>
         </nav>
         <p>Marietta, Oklahoma<br />The one-bedroom cottage</p>
       </div>
