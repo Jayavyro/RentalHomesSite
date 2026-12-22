@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import SiteNav from "../../../components/SiteNav";
 import MobileSiteNav from "../../../components/MobileSiteNav";
+import EnquiryForm from "../../../components/EnquiryForm";
 import styles from "./plan-fullscreen.module.css";
 
 // Room notes describe only what is shown in the plan drawing.
@@ -83,6 +84,22 @@ export default function TwoBedroomPlanPage() {
           </div>
         </div>
       </section>
+
+      <section className="contact-section cottage-plan-contact" id="contact">
+        <div className="contact-intro">
+          <div className="section-kicker light">Contact us</div>
+          <h2>Let&apos;s find your<br /><em>place here.</em></h2>
+          <p>Tell us a little about what you are looking for. We will help you explore the two-bedroom plan, availability and life at Marietta Muse.</p>
+          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+        </div>
+        <EnquiryForm variant="home" formSource="Two-bedroom Plan Form (/cottages/two-bedroom/plan#contact)" pagePath="/cottages/two-bedroom/plan#contact" />
+      </section>
+
+      <footer className="cottage-site-footer">
+        <div className="cottage-footer-top"><div><p>Marietta Muse <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={15} /></a></div>
+        <nav aria-label="Two-bedroom plan footer navigation"><Link href="/cottages">All cottages</Link><Link href="/cottages/two-bedroom">Two-bedroom cottage</Link><Link href="/location">Location</Link><Link href="/contact">Contact</Link><Link href="/#masterplan">Back to masterplan</Link></nav>
+        <div className="cottage-footer-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
+      </footer>
     </main>
   );
 }
