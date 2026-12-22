@@ -232,7 +232,7 @@
     "sess_mwx9jjow_zcc2y": {
       "sessionId": "sess_mwx9jjow_zcc2y",
       "firstSeen": "2026-11-26T08:00:57.465Z",
-      "lastSeen": "2026-12-22T13:12:59.620Z",
+      "lastSeen": "2026-12-22T13:42:07.257Z",
       "referrer": "Direct",
       "sourceLabel": "Direct",
       "landingPage": "/",
@@ -240,445 +240,10 @@
       "device": "Desktop",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
       "likedCottages": [],
-      "score1BHK": 161,
-      "score2BHK": 217,
-      "preferredCottage": "2BHK",
+      "score1BHK": 488,
+      "score2BHK": 241,
+      "preferredCottage": "1BHK",
       "events": [
-        {
-          "id": "evt_1795680057465_qmmd",
-          "timestamp": "2026-11-26T08:00:57.465Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1795680060914_pwzf",
-          "timestamp": "2026-11-26T08:01:00.914Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Skip intro\""
-        },
-        {
-          "id": "evt_1795680067529_2k8d",
-          "timestamp": "2026-11-26T08:01:07.529Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Login\""
-        },
-        {
-          "id": "evt_1795680139030_gloe",
-          "timestamp": "2026-11-26T08:02:19.030Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1795680141638_9acr",
-          "timestamp": "2026-11-26T08:02:21.638Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Skip intro\""
-        },
-        {
-          "id": "evt_1795680152410_xndh",
-          "timestamp": "2026-11-26T08:02:32.410Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"CottagesModern one- and two-bedroom cottages, each with a private outdoor edge.\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680153567_29c8",
-          "timestamp": "2026-11-26T08:02:33.567Z",
-          "type": "page_view",
-          "path": "/cottages",
-          "label": "Viewed Cottages Collection (/cottages)"
-        },
-        {
-          "id": "evt_1795680156189_5hmh",
-          "timestamp": "2026-11-26T08:02:36.189Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom",
-          "label": "Viewed 2 BHK Cottage Overview",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680162993_2akk",
-          "timestamp": "2026-11-26T08:02:42.993Z",
-          "type": "cottage_like",
-          "path": "/cottages/two-bedroom",
-          "label": "Liked 2 BHK Cottage ♥",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680164512_c8hf",
-          "timestamp": "2026-11-26T08:02:44.512Z",
-          "type": "cottage_like",
-          "path": "/cottages/two-bedroom",
-          "label": "Unliked 2 BHK Cottage",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680167558_2zm0",
-          "timestamp": "2026-11-26T08:02:47.558Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom",
-          "label": "Clicked \"See plan\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680168158_asoj",
-          "timestamp": "2026-11-26T08:02:48.158Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Opened 2 BHK Floor Plan",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680172358_hrao",
-          "timestamp": "2026-11-26T08:02:52.358Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Clicked \"Take interior tour\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680172555_zkdi",
-          "timestamp": "2026-11-26T08:02:52.555Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Started 2 BHK Interior Tour",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680180527_0vhy",
-          "timestamp": "2026-11-26T08:03:00.527Z",
-          "type": "tour_room",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Viewed Living room in 2BHK Tour",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680182040_h48c",
-          "timestamp": "2026-11-26T08:03:02.040Z",
-          "type": "tour_room",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Viewed Kitchen in 2BHK Tour",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680183640_ppuh",
-          "timestamp": "2026-11-26T08:03:03.640Z",
-          "type": "tour_room",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Viewed Bedroom in 2BHK Tour",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680185830_2538",
-          "timestamp": "2026-11-26T08:03:05.830Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Clicked \"Back to the plan\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680191490_yygm",
-          "timestamp": "2026-11-26T08:03:11.490Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Opened 2 BHK Floor Plan",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680195171_r5go",
-          "timestamp": "2026-11-26T08:03:15.171Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Clicked \"Back to cottage\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680195317_4iv0",
-          "timestamp": "2026-11-26T08:03:15.317Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom",
-          "label": "Viewed 2 BHK Cottage Overview",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680198166_x7km",
-          "timestamp": "2026-11-26T08:03:18.166Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom",
-          "label": "Clicked \"Rentals\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680198414_776a",
-          "timestamp": "2026-11-26T08:03:18.414Z",
-          "type": "page_view",
-          "path": "/cottages",
-          "label": "Viewed Cottages Collection (/cottages)"
-        },
-        {
-          "id": "evt_1795680200800_d0fb",
-          "timestamp": "2026-11-26T08:03:20.800Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom",
-          "label": "Viewed 2 BHK Cottage Overview",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680202864_n4ds",
-          "timestamp": "2026-11-26T08:03:22.864Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom",
-          "label": "Clicked \"Back to cottages\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1795680203004_leyb",
-          "timestamp": "2026-11-26T08:03:23.004Z",
-          "type": "page_view",
-          "path": "/cottages",
-          "label": "Viewed Cottages Collection (/cottages)"
-        },
-        {
-          "id": "evt_1795680204893_0d3e",
-          "timestamp": "2026-11-26T08:03:24.893Z",
-          "type": "page_view",
-          "path": "/cottages/one-bedroom",
-          "label": "Viewed 1 BHK Cottage Overview",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680219919_42pm",
-          "timestamp": "2026-11-26T08:03:39.919Z",
-          "type": "click",
-          "path": "/cottages/one-bedroom",
-          "label": "Clicked \"See plan\"",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680220115_difd",
-          "timestamp": "2026-11-26T08:03:40.115Z",
-          "type": "click",
-          "path": "/cottages/one-bedroom",
-          "label": "Clicked \"See plan\"",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680220505_xhaz",
-          "timestamp": "2026-11-26T08:03:40.505Z",
-          "type": "page_view",
-          "path": "/cottages/one-bedroom/plan",
-          "label": "Opened 1 BHK Floor Plan",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680226062_gxe0",
-          "timestamp": "2026-11-26T08:03:46.062Z",
-          "type": "click",
-          "path": "/cottages/one-bedroom/plan",
-          "label": "Clicked \"Take interior tour\"",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680226412_ek2d",
-          "timestamp": "2026-11-26T08:03:46.412Z",
-          "type": "page_view",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Started 1 BHK Interior Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680233128_m3kz",
-          "timestamp": "2026-11-26T08:03:53.128Z",
-          "type": "tour_room",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Viewed Bath & Laundry in 1BHK Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680235328_c7yj",
-          "timestamp": "2026-11-26T08:03:55.328Z",
-          "type": "tour_room",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Viewed Bedroom in 1BHK Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680237169_hi92",
-          "timestamp": "2026-11-26T08:03:57.169Z",
-          "type": "tour_room",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Viewed Bath & Laundry in 1BHK Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680237751_xmxm",
-          "timestamp": "2026-11-26T08:03:57.751Z",
-          "type": "tour_room",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Viewed Kitchen & Living in 1BHK Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1795680238347_cr9l",
-          "timestamp": "2026-11-26T08:03:58.347Z",
-          "type": "tour_room",
-          "path": "/cottages/one-bedroom/interior",
-          "label": "Viewed Outdoor Deck in 1BHK Tour",
-          "cottage": "1BHK"
-        },
-        {
-          "id": "evt_1797942935994_mylt",
-          "timestamp": "2026-12-22T12:35:35.994Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943158740_dy0a",
-          "timestamp": "2026-12-22T12:39:18.740Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943160326_jf2h",
-          "timestamp": "2026-12-22T12:39:20.326Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943222117_03is",
-          "timestamp": "2026-12-22T12:40:22.117Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Full plan\""
-        },
-        {
-          "id": "evt_1797943223209_fwv8",
-          "timestamp": "2026-12-22T12:40:23.209Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Original\""
-        },
-        {
-          "id": "evt_1797943226870_gnci",
-          "timestamp": "2026-12-22T12:40:26.870Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943231232_s7x7",
-          "timestamp": "2026-12-22T12:40:31.232Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Skip intro\""
-        },
-        {
-          "id": "evt_1797943514086_ptjr",
-          "timestamp": "2026-12-22T12:45:14.086Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943536614_ghej",
-          "timestamp": "2026-12-22T12:45:36.614Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943587259_ccom",
-          "timestamp": "2026-12-22T12:46:27.259Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943612437_6500",
-          "timestamp": "2026-12-22T12:46:52.437Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943654025_0ik3",
-          "timestamp": "2026-12-22T12:47:34.025Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943655671_1rux",
-          "timestamp": "2026-12-22T12:47:35.671Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Full plan\""
-        },
-        {
-          "id": "evt_1797943700930_mbpe",
-          "timestamp": "2026-12-22T12:48:20.930Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943796559_lu0l",
-          "timestamp": "2026-12-22T12:49:56.559Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943815102_leot",
-          "timestamp": "2026-12-22T12:50:15.102Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1797943869420_7z96",
-          "timestamp": "2026-12-22T12:51:09.420Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943871362_6tfg",
-          "timestamp": "2026-12-22T12:51:11.362Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Full plan\""
-        },
-        {
-          "id": "evt_1797943873218_m85g",
-          "timestamp": "2026-12-22T12:51:13.218Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Phase 1\""
-        },
-        {
-          "id": "evt_1797943873858_mhyz",
-          "timestamp": "2026-12-22T12:51:13.858Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Full plan\""
-        },
-        {
-          "id": "evt_1797943894551_v8kl",
-          "timestamp": "2026-12-22T12:51:34.551Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
         {
           "id": "evt_1797944566469_uvdr",
           "timestamp": "2026-12-22T13:02:46.469Z",
@@ -769,6 +334,505 @@
           "type": "click",
           "path": "/",
           "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797945235333_q4cn",
+          "timestamp": "2026-12-22T13:13:55.332Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797945268012_wnv9",
+          "timestamp": "2026-12-22T13:14:28.011Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Open navigation menu\""
+        },
+        {
+          "id": "evt_1797945269229_seq5",
+          "timestamp": "2026-12-22T13:14:29.229Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"01Design & Layout\""
+        },
+        {
+          "id": "evt_1797945272235_uwqj",
+          "timestamp": "2026-12-22T13:14:32.235Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Open navigation menu\""
+        },
+        {
+          "id": "evt_1797945273223_jigh",
+          "timestamp": "2026-12-22T13:14:33.223Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"02Rentals\""
+        },
+        {
+          "id": "evt_1797945275447_917q",
+          "timestamp": "2026-12-22T13:14:35.447Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Discover the cottages\""
+        },
+        {
+          "id": "evt_1797945330803_4zu5",
+          "timestamp": "2026-12-22T13:15:30.803Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797945344521_zlk9",
+          "timestamp": "2026-12-22T13:15:44.521Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Full plan\""
+        },
+        {
+          "id": "evt_1797945413677_mspp",
+          "timestamp": "2026-12-22T13:16:53.677Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Explore rentals\""
+        },
+        {
+          "id": "evt_1797945415945_rbzc",
+          "timestamp": "2026-12-22T13:16:55.944Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Explore rentals\""
+        },
+        {
+          "id": "evt_1797945416970_csfr",
+          "timestamp": "2026-12-22T13:16:56.970Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797945554496_ppby",
+          "timestamp": "2026-12-22T13:19:14.496Z",
+          "type": "click",
+          "path": "/cottages",
+          "label": "Clicked \"MMarietta Muse\""
+        },
+        {
+          "id": "evt_1797945554773_j49x",
+          "timestamp": "2026-12-22T13:19:14.773Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797945597699_wsyz",
+          "timestamp": "2026-12-22T13:19:57.699Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"CottagesModern one- and two-bedroom cottages, each with a private outdoor edge.\"",
+          "cottage": "2BHK"
+        },
+        {
+          "id": "evt_1797945598694_bf6z",
+          "timestamp": "2026-12-22T13:19:58.694Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797945616897_nb6k",
+          "timestamp": "2026-12-22T13:20:16.897Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797945627488_drg2",
+          "timestamp": "2026-12-22T13:20:27.488Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Skip intro\""
+        },
+        {
+          "id": "evt_1797945724442_wten",
+          "timestamp": "2026-12-22T13:22:04.442Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"CottagesModern one- and two-bedroom cottages, each with a private outdoor edge.\"",
+          "cottage": "2BHK"
+        },
+        {
+          "id": "evt_1797945725117_5148",
+          "timestamp": "2026-12-22T13:22:05.117Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797945743854_brja",
+          "timestamp": "2026-12-22T13:22:23.854Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom",
+          "label": "Viewed 1 BHK Cottage Overview",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945752451_1cos",
+          "timestamp": "2026-12-22T13:22:32.451Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"MMarietta Muse\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945752611_qcrg",
+          "timestamp": "2026-12-22T13:22:32.611Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797945757288_wie4",
+          "timestamp": "2026-12-22T13:22:37.288Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom",
+          "label": "Viewed 1 BHK Cottage Overview",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945759962_vvuh",
+          "timestamp": "2026-12-22T13:22:39.962Z",
+          "type": "cottage_like",
+          "path": "/cottages/one-bedroom",
+          "label": "Liked 1 BHK Cottage ♥",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945761722_laas",
+          "timestamp": "2026-12-22T13:22:41.722Z",
+          "type": "cottage_like",
+          "path": "/cottages/one-bedroom",
+          "label": "Unliked 1 BHK Cottage",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945794736_73xp",
+          "timestamp": "2026-12-22T13:23:14.736Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"See plan\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945798106_pw3k",
+          "timestamp": "2026-12-22T13:23:18.106Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Opened 1 BHK Floor Plan",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945855497_qqn9",
+          "timestamp": "2026-12-22T13:24:15.497Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Opened 1 BHK Floor Plan",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945898309_cuyc",
+          "timestamp": "2026-12-22T13:24:58.309Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Clicked \"Take interior tour\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945900288_p87g",
+          "timestamp": "2026-12-22T13:25:00.288Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Clicked \"Take interior tour\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945900533_2ws7",
+          "timestamp": "2026-12-22T13:25:00.533Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Clicked \"Take interior tour\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945901076_c0zb",
+          "timestamp": "2026-12-22T13:25:01.076Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom/interior",
+          "label": "Started 1 BHK Interior Tour",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945911291_v1ev",
+          "timestamp": "2026-12-22T13:25:11.291Z",
+          "type": "tour_room",
+          "path": "/cottages/one-bedroom/interior",
+          "label": "Viewed Bath & Laundry in 1BHK Tour",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945919739_m285",
+          "timestamp": "2026-12-22T13:25:19.739Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/interior",
+          "label": "Clicked \"Back to the plan\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945924988_plkp",
+          "timestamp": "2026-12-22T13:25:24.988Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Opened 1 BHK Floor Plan",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945942375_8drn",
+          "timestamp": "2026-12-22T13:25:42.375Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Clicked \"MMarietta Muse\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945942800_9gtl",
+          "timestamp": "2026-12-22T13:25:42.800Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom",
+          "label": "Viewed 1 BHK Cottage Overview",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945953282_bsnl",
+          "timestamp": "2026-12-22T13:25:53.282Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"Ask about availability\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945956930_9jdq",
+          "timestamp": "2026-12-22T13:25:56.930Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"MMarietta Muse\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797945957197_x1rd",
+          "timestamp": "2026-12-22T13:25:57.197Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797945969613_p6f5",
+          "timestamp": "2026-12-22T13:26:09.613Z",
+          "type": "click",
+          "path": "/cottages",
+          "label": "Clicked \"Back to master plan\""
+        },
+        {
+          "id": "evt_1797945970174_pgwe",
+          "timestamp": "2026-12-22T13:26:10.174Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797946063381_viw0",
+          "timestamp": "2026-12-22T13:27:43.381Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"View location\""
+        },
+        {
+          "id": "evt_1797946065724_vkig",
+          "timestamp": "2026-12-22T13:27:45.724Z",
+          "type": "page_view",
+          "path": "/location",
+          "label": "Viewed Location & Regional Map (/location)"
+        },
+        {
+          "id": "evt_1797946096019_pnez",
+          "timestamp": "2026-12-22T13:28:16.019Z",
+          "type": "click",
+          "path": "/location",
+          "label": "Clicked \"Open navigation\""
+        },
+        {
+          "id": "evt_1797946099161_6lhd",
+          "timestamp": "2026-12-22T13:28:19.161Z",
+          "type": "click",
+          "path": "/location",
+          "label": "Clicked \"Close navigation\""
+        },
+        {
+          "id": "evt_1797946100339_0kf6",
+          "timestamp": "2026-12-22T13:28:20.339Z",
+          "type": "click",
+          "path": "/location",
+          "label": "Clicked \"MMarietta Muse\""
+        },
+        {
+          "id": "evt_1797946100584_py7z",
+          "timestamp": "2026-12-22T13:28:20.584Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797946102526_i498",
+          "timestamp": "2026-12-22T13:28:22.526Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"CottagesModern one- and two-bedroom cottages, each with a private outdoor edge.\"",
+          "cottage": "2BHK"
+        },
+        {
+          "id": "evt_1797946103476_zh9f",
+          "timestamp": "2026-12-22T13:28:23.476Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797946104234_1cow",
+          "timestamp": "2026-12-22T13:28:24.234Z",
+          "type": "click",
+          "path": "/cottages",
+          "label": "Clicked \"Open cottage navigation\""
+        },
+        {
+          "id": "evt_1797946108594_sm61",
+          "timestamp": "2026-12-22T13:28:28.594Z",
+          "type": "click",
+          "path": "/cottages",
+          "label": "Clicked \"Close navigation\""
+        },
+        {
+          "id": "evt_1797946113796_e6n8",
+          "timestamp": "2026-12-22T13:28:33.796Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom",
+          "label": "Viewed 1 BHK Cottage Overview",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946114872_9kpb",
+          "timestamp": "2026-12-22T13:28:34.872Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"Open navigation\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946116075_z06q",
+          "timestamp": "2026-12-22T13:28:36.075Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"Close navigation\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946136413_32oj",
+          "timestamp": "2026-12-22T13:28:56.413Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"See plan\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946136628_0s9b",
+          "timestamp": "2026-12-22T13:28:56.628Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Opened 1 BHK Floor Plan",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946313725_hrk8",
+          "timestamp": "2026-12-22T13:31:53.725Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom/plan",
+          "label": "Clicked \"MMarietta Muse\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946313943_96jy",
+          "timestamp": "2026-12-22T13:31:53.943Z",
+          "type": "page_view",
+          "path": "/cottages/one-bedroom",
+          "label": "Viewed 1 BHK Cottage Overview",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946325140_xytw",
+          "timestamp": "2026-12-22T13:32:05.140Z",
+          "type": "click",
+          "path": "/cottages/one-bedroom",
+          "label": "Clicked \"Back to cottages\"",
+          "cottage": "1BHK"
+        },
+        {
+          "id": "evt_1797946325310_idvk",
+          "timestamp": "2026-12-22T13:32:05.310Z",
+          "type": "page_view",
+          "path": "/cottages",
+          "label": "Viewed Cottages Collection (/cottages)"
+        },
+        {
+          "id": "evt_1797946517250_96tv",
+          "timestamp": "2026-12-22T13:35:17.250Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797946520919_bl1d",
+          "timestamp": "2026-12-22T13:35:20.919Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Skip intro\""
+        },
+        {
+          "id": "evt_1797946535955_h4yk",
+          "timestamp": "2026-12-22T13:35:35.955Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Full plan\""
+        },
+        {
+          "id": "evt_1797946555780_if3h",
+          "timestamp": "2026-12-22T13:35:55.780Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Rentals\""
+        },
+        {
+          "id": "evt_1797946921839_76uc",
+          "timestamp": "2026-12-22T13:42:01.839Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797946927257_1i4y",
+          "timestamp": "2026-12-22T13:42:07.257Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Skip intro\""
         }
       ],
       "submittedLeadIds": []

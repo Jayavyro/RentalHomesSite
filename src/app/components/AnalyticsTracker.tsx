@@ -1,11 +1,9 @@
 "use client";
 
-import { Heart } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const SESSION_KEY = "marietta_session_id";
-const LIKES_KEY = "marietta_liked_cottages";
 
 export function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return "";
@@ -41,22 +39,12 @@ function describeRoute(pathname: string): { label: string; cottage?: "1BHK" | "2
 
 export default function AnalyticsTracker() {
   const pathname = usePathname() || "/";
-  const [likedCottages, setLikedCottages] = useState<("1BHK" | "2BHK")[]>([]);
 
   const activeCottage: "1BHK" | "2BHK" | undefined = pathname.startsWith("/cottages/one-bedroom")
     ? "1BHK"
     : pathname.startsWith("/cottages/two-bedroom")
       ? "2BHK"
       : undefined;
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(LIKES_KEY);
-      if (saved) setLikedCottages(JSON.parse(saved));
-    } catch {
-      // Ignore storage parse error
-    }
-  }, []);
 
   // Track route views automatically (skip admin routes)
   useEffect(() => {
@@ -126,91 +114,6 @@ export default function AnalyticsTracker() {
     return () => document.removeEventListener("click", handleClick, { capture: true });
   }, [pathname, activeCottage]);
 
-  const toggleLike = () => {
-    if (!activeCottage) return;
-    const currentlyLiked = likedCottages.includes(activeCottage);
-    const updated = currentlyLiked
-      ? likedCottages.filter((c) => c !== activeCottage)
-      : [...likedCottages, activeCottage];
-
-    setLikedCottages(updated);
-    try {
-      window.localStorage.setItem(LIKES_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage error
-    }
-
-    const sessionId = getOrCreateSessionId();
-    void fetch("/api/analytics/track", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        sessionId,
-        type: "cottage_like",
-        path: pathname,
-        cottage: activeCottage,
-        liked: !currentlyLiked,
-        label: !currentlyLiked
-          ? `Liked ${activeCottage === "1BHK" ? "1 BHK" : "2 BHK"} Cottage ♥`
-          : `Unliked ${activeCottage === "1BHK" ? "1 BHK" : "2 BHK"} Cottage`,
-        device: getDeviceType(),
-      }),
-    }).catch(() => {});
-  };
-
-  if (!activeCottage) return null;
-
-  const isLiked = likedCottages.includes(activeCottage);
-  const isDarkScene = pathname.endsWith("/interior");
-
-  return (
-    <button
-      type="button"
-      data-ignore-track="true"
-      onClick={toggleLike}
-      aria-pressed={isLiked}
-      aria-label={isLiked ? `Saved ${activeCottage} as favorite` : `Like ${activeCottage} cottage`}
-      style={{
-        position: "fixed",
-        zIndex: 45,
-        top: "84px",
-        right: "clamp(20px, 4vw, 68px)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "8px",
-        padding: "9px 15px",
-        borderRadius: "999px",
-        border: isLiked
-          ? "1px solid #c9a66b"
-          : isDarkScene
-            ? "1px solid rgba(255,255,255,0.45)"
-            : "1px solid rgba(53,45,36,0.28)",
-        background: isLiked
-          ? "#263f30"
-          : isDarkScene
-            ? "rgba(20,37,27,0.72)"
-            : "rgba(255,255,255,0.75)",
-        color: isLiked ? "#f6eee1" : isDarkScene ? "#fff" : "#2c3a30",
-        backdropFilter: "blur(10px)",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-        font: "500 8.5px var(--sans)",
-        letterSpacing: "0.16em",
-        textTransform: "uppercase",
-        cursor: "pointer",
-        transition: "all 0.2s ease",
-      }}
-    >
-      <Heart
-        size={13}
-        fill={isLiked ? "#e07a5f" : "none"}
-        color={isLiked ? "#e07a5f" : "currentColor"}
-      />
-      <span>
-        {isLiked
-          ? `Liked ${activeCottage === "1BHK" ? "1 BHK" : "2 BHK"}`
-          : `Like ${activeCottage === "1BHK" ? "1 BHK" : "2 BHK"}`}
-      </span>
-    </button>
-  );
+  return null;
 }
 

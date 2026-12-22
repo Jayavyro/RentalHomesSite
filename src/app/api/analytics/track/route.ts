@@ -22,7 +22,6 @@ export async function POST(request: Request) {
       utmMedium?: string;
       utmCampaign?: string;
       device?: "Desktop" | "Mobile" | "Tablet";
-      liked?: boolean;
     };
 
     const sessionId = (body.sessionId || "").trim();
@@ -78,16 +77,6 @@ export async function POST(request: Request) {
       points = 15;
     } else if (eventType === "click") {
       points = 8;
-    } else if (eventType === "cottage_like" && cottage) {
-      if (body.liked === false) {
-        session.likedCottages = session.likedCottages.filter((c) => c !== cottage);
-        points = -40;
-      } else {
-        if (!session.likedCottages.includes(cottage)) {
-          session.likedCottages.push(cottage);
-        }
-        points = 50;
-      }
     }
 
     if (cottage === "1BHK") {

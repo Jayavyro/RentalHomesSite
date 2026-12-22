@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Droplets, House, MapPin, Menu, Play, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Droplets, House, MapPin, Menu, Play, X } from "lucide-react";
 import SiteNav from "./components/SiteNav";
 import EnquiryForm from "./components/EnquiryForm";
 
@@ -34,6 +34,13 @@ const features = [
   { className: "feature-garden", icon: Droplets, title: "Lifestyle", detail: "A landscaped fountain at the heart of everyday community life." },
 ];
 
+const locationFaqs = [
+  { question: "Where is Marietta Muse located?", answer: "Marietta Muse is at 16983 Tabler Road in Marietta, Oklahoma, surrounded by open country and close to Lake Murray." },
+  { question: "How close is the community to I-35?", answer: "The community is about 15 minutes from I-35, with a straightforward route north toward the Texas border and the Red River." },
+  { question: "What is there to do nearby?", answer: "Lake Murray State Park, open countryside and WinStar World Casino & Resort are all within an easy drive from Marietta Muse." },
+  { question: "Can I arrange a visit?", answer: "Yes. Contact us to arrange a visit and we will help you plan your route, explore the cottages and answer questions about the community." },
+];
+
 export default function Home() {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -51,6 +58,7 @@ export default function Home() {
   const [lifestyleStage, setLifestyleStage] = useState<LifestyleStage>("idle");
   const [lifestyleSlide, setLifestyleSlide] = useState(0);
   const [sitePlanOpen, setSitePlanOpen] = useState(false);
+  const [openLocationFaq, setOpenLocationFaq] = useState<number | null>(0);
 
   const revealMasterplan = useCallback(() => {
     activeMomentRef.current = -1;
@@ -324,12 +332,20 @@ export default function Home() {
           <article className="residence-card">
             <Image src="/media/cottage-exterior.jpg" alt="A Marietta Muse cottage surrounded by gardens" fill quality={95} sizes="(max-width: 760px) 100vw, 50vw" />
             <div className="residence-shade" />
-            <div className="residence-copy"><div className="section-kicker light">Your own retreat</div><h2>A little space<br />to call yours.</h2><p>Thoughtful proportions, a private outdoor edge and everything you need—nothing you do not.</p><a href="mailto:hello@mariettamuse.com">Discover the cottages <ArrowUpRight size={14} /></a></div>
+            <details className="residence-info">
+              <summary aria-label="About the cottage exterior">i</summary>
+              <div><b>Private outdoor edge</b><span>A quieter place to settle in, with room to step outside.</span></div>
+            </details>
+            <div className="residence-copy"><div className="section-kicker light">Your own retreat</div><h2>A little space<br />to call yours.</h2><p>Thoughtful proportions, a private outdoor edge and everything you need—nothing you do not.</p><Link href="/cottages">Discover the cottages <ArrowUpRight size={14} /></Link></div>
           </article>
           <article className="residence-card">
             <Image src="/media/cottage-interior.jpg" alt="Warm, light-filled cottage interior" fill quality={95} sizes="(max-width: 760px) 100vw, 50vw" />
             <div className="residence-shade" />
-            <div className="residence-copy"><div className="section-kicker light">Made for living</div><h2>Small footprint.<br />Full feeling.</h2><p>Natural textures and light-filled rooms make space for the moments that matter.</p><a href="mailto:hello@mariettamuse.com">Explore rentals <ArrowUpRight size={14} /></a></div>
+            <details className="residence-info">
+              <summary aria-label="About the cottage interior">i</summary>
+              <div><b>Made for living</b><span>Warm materials and natural light give everyday moments more room.</span></div>
+            </details>
+            <div className="residence-copy"><div className="section-kicker light">Made for living</div><h2>Small footprint.<br />Full feeling.</h2><p>Natural textures and light-filled rooms make space for the moments that matter.</p><Link href="/cottages">Explore rentals <ArrowUpRight size={14} /></Link></div>
           </article>
         </section>
 
@@ -352,6 +368,24 @@ export default function Home() {
             </ul>
             <a href="https://www.winstar.com/directions/" target="_blank" rel="noreferrer">WinStar directions <ArrowUpRight size={14} /></a>
           </article>
+        </section>
+
+        <section className="cottage-faq location-faq" aria-labelledby="location-faq-title">
+          <div className="cottage-faq-intro">
+            <p>Questions, answered</p>
+            <h2 id="location-faq-title">A little more<br /><em>about the setting.</em></h2>
+          </div>
+          <div className="cottage-faq-list">
+            {locationFaqs.map(({ question, answer }, index) => {
+              const isOpen = openLocationFaq === index;
+              return <article className={`cottage-faq-item${isOpen ? " is-open" : ""}`} key={question}>
+                <button type="button" onClick={() => setOpenLocationFaq(isOpen ? null : index)} aria-expanded={isOpen} aria-controls={`location-faq-answer-${index}`}>
+                  <span>{String(index + 1).padStart(2, "0")}</span><b>{question}</b><ChevronDown size={17} aria-hidden="true" />
+                </button>
+                <div id={`location-faq-answer-${index}`} className="cottage-faq-answer"><p>{answer}</p></div>
+              </article>;
+            })}
+          </div>
         </section>
 
         <section className="contact-section" id="contact">

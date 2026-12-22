@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Expand, Menu, X } from "lucide-react";
 import { useState } from "react";
 import SiteNav from "../../components/SiteNav";
+import EnquiryForm from "../../components/EnquiryForm";
 import styles from "./two-bedroom.module.css";
 
 const imageAlt = "Cutaway view of the two-bedroom cottage with two bedrooms, a bathroom, an open kitchen and living area, and an outdoor deck";
@@ -47,6 +48,10 @@ export default function TwoBedroomPage() {
         <picture className="one-bedroom-visual">
           <Image src="/media/cottages/two-bedroom-cutout-desktop.webp" alt={imageAlt} width={1774} height={887} priority unoptimized sizes="(max-width: 760px) 102vw, 55vw" />
         </picture>
+        <details className="cottage-visual-info">
+          <summary aria-label="About the two-bedroom reference image">i</summary>
+          <div><b>Reference image</b><span>Visual reference for the two-bedroom cottage layout.</span></div>
+        </details>
 
         <aside className="one-bedroom-facts" aria-label="Two-bedroom cottage facts">
           <strong>2</strong><span>bedrooms</span>
@@ -59,6 +64,22 @@ export default function TwoBedroomPage() {
         </div>
         <Link className="one-bedroom-back" href="/cottages"><ArrowLeft size={13} /> Back to cottages</Link>
       </section>
+
+      <section className="contact-section cottage-contact-section" id="contact">
+        <div className="contact-intro">
+          <div className="section-kicker light">Contact us</div>
+          <h2>Let&apos;s find your<br /><em>place here.</em></h2>
+          <p>Tell us a little about what you are looking for. We will help you explore this two-bedroom cottage, availability and life at Marietta Muse.</p>
+          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+        </div>
+        <EnquiryForm variant="home" formSource="Two-bedroom Cottage Form (/cottages/two-bedroom#contact)" pagePath="/cottages/two-bedroom#contact" />
+      </section>
+
+      <footer className="cottage-site-footer">
+        <div className="cottage-footer-top"><div><p>Marietta Muse <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={15} /></a></div>
+        <nav aria-label="Two-bedroom footer navigation"><Link href="/cottages">All cottages</Link><Link href="/cottages/two-bedroom/plan">See the plan</Link><Link href="/location">Location</Link><Link href="/contact">Contact</Link><Link href="/#masterplan">Back to masterplan</Link></nav>
+        <div className="cottage-footer-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
+      </footer>
 
     </main>
   );

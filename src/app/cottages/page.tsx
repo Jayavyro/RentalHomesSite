@@ -7,6 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronDown, House, Menu, X } from 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import SiteNav from "../components/SiteNav";
+import EnquiryForm from "../components/EnquiryForm";
 
 const cottageTypes = [
   {
@@ -185,6 +186,16 @@ export default function CottagesPage() {
             </article>;
           })}
         </div>
+      </section>
+
+      <section className="contact-section cottage-contact-section" id="contact">
+        <div className="contact-intro">
+          <div className="section-kicker light">Contact us</div>
+          <h2>Let&apos;s find your<br /><em>place here.</em></h2>
+          <p>Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Muse.</p>
+          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+        </div>
+        <EnquiryForm variant="home" formSource="Cottages FAQ Form (/cottages#contact)" pagePath="/cottages#contact" />
       </section>
 
       <footer className="cottage-site-footer">
