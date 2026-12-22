@@ -45,6 +45,14 @@ export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedLeadId, setExpandedLeadId] = useState<string | null>(null);
   const [expandedSessionId, setExpandedSessionId] = useState<string | null>(null);
+  const [now, setNow] = useState(0);
+
+  useEffect(() => {
+    const updateNow = () => setNow(Date.now());
+    updateNow();
+    const timer = window.setInterval(updateNow, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const source = new EventSource("/api/analytics/stream");
@@ -120,8 +128,6 @@ export default function DashboardPage() {
     let totalDurationSec = 0;
     let multiEventSessions = 0;
     let activeNowCount = 0;
-    const now = Date.now();
-
     const liveEventStream: {
       id: string;
       sessionId: string;
@@ -270,7 +276,7 @@ export default function DashboardPage() {
       devices: sortEntries(devices),
       liveEventStream: liveEventStream.slice(0, 25),
     };
-  }, [sessions, db]);
+  }, [sessions, db, now]);
 
   const filteredLeads = useMemo<LeadRecord[]>(() => {
     if (!db) return [];

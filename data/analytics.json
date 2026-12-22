@@ -232,7 +232,7 @@
     "sess_mwx9jjow_zcc2y": {
       "sessionId": "sess_mwx9jjow_zcc2y",
       "firstSeen": "2026-11-26T08:00:57.465Z",
-      "lastSeen": "2026-12-22T12:51:34.599Z",
+      "lastSeen": "2026-12-22T13:03:56.201Z",
       "referrer": "Direct",
       "sourceLabel": "Direct",
       "landingPage": "/",
@@ -675,6 +675,34 @@
         {
           "id": "evt_1797943894551_v8kl",
           "timestamp": "2026-12-22T12:51:34.551Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1797944566469_uvdr",
+          "timestamp": "2026-12-22T13:02:46.469Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797944567105_om7v",
+          "timestamp": "2026-12-22T13:02:47.105Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Phase 1\""
+        },
+        {
+          "id": "evt_1797944631437_ikib",
+          "timestamp": "2026-12-22T13:03:51.437Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Full plan\""
+        },
+        {
+          "id": "evt_1797944635694_1z1b",
+          "timestamp": "2026-12-22T13:03:55.694Z",
           "type": "page_view",
           "path": "/",
           "label": "Viewed Masterplan Home (/)"

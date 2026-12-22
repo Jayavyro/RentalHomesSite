@@ -123,7 +123,7 @@ button,a { font:inherit; } button { border:0; } a { color:inherit; text-decorati
 @media(max-width:760px){.feature-list[data-view="phase-one"] .feature-private{left:48.9%!important;right:auto!important;top:63.8%!important}.feature-list[data-view="phase-one"] .feature-garden{left:59.6%!important;right:auto!important;bottom:auto!important;top:81.1%!important}}
 
 @media(max-width:480px){.site-header{grid-template-columns:auto 1fr auto;gap:8px}.hamburger{display:grid;width:31px;height:31px;place-items:center;padding:0;border:1px solid rgba(255,255,255,.42);border-radius:50%;color:#fff;background:rgba(18,29,20,.28);backdrop-filter:blur(4px);cursor:pointer}.plan-switcher{justify-self:end}}
-@media(max-width:760px){.feature-private{left:23.5%!important;top:58.5%!important}.feature-garden{left:39.5%!important;top:81.8%!important}}
+@media(max-width:760px){.feature-list{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:10!important;opacity:1!important;visibility:visible!important}.feature{z-index:11!important}.feature-private{left:22%!important;top:calc(58.5% + 3px)!important}.feature-garden{left:85%!important;top:calc(81.8% + 3px)!important}}
 
 /* Cottage collection transition and page */
 .masterplan:after{content:"";position:absolute;inset:0;z-index:30;background:#172019;opacity:0;pointer-events:none;transition:opacity .7s ease}.is-cottage-transition .masterplan:after{opacity:.12}.is-cottage-transition .masterplan-gallery{transform:scale(1.28);transform-origin:24.5% 70.8%;transition:transform .76s cubic-bezier(.3,.65,.2,1)}
