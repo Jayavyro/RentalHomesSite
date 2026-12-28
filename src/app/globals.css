@@ -1047,3 +1047,6 @@ button,a { font:inherit; } button { border:0; } a { color:inherit; text-decorati
 .interior-progress{color:#fff;font-size:9px;letter-spacing:.18em;text-shadow:0 2px 12px rgba(0,0,0,.55);text-transform:uppercase}
 @media(max-width:760px){.interior-bottom,.interior-page.is-photo .interior-bottom{right:20px;bottom:20px;left:20px}.interior-bottom button{min-height:42px;padding:10px 13px;font-size:7px}.interior-progress{position:absolute;bottom:calc(100% + 13px);left:2px;font-size:7px}}
 
+/* Keep all paragraph copy one pixel larger across the site. */
+p { font-size: calc(1em + 1px) !important; }
+
