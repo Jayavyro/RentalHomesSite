@@ -27,8 +27,8 @@ const cottageTypes = [
 const cottageFaqs = [
   { question: "What cottage plans are available?", answer: "Explore one and two-bedroom cottage plans. Both bring living spaces close to the garden, with a private place to rest." },
   { question: "What is included with each cottage?", answer: "Each home is designed with a full kitchen, bathroom, storage, durable exterior materials and a thoughtfully landscaped setting." },
-  { question: "Can I arrange a visit?", answer: "Yes. Reach out to our team and we will help you arrange a visit, explore availability and answer any questions about life at Marietta Muse." },
-  { question: "How do I enquire about availability?", answer: "Use the enquiry link below or email hello@mariettamuse.com. We will share the latest availability and next steps." },
+  { question: "Can I arrange a visit?", answer: "Yes. Reach out to our team and we will help you arrange a visit, explore availability and answer any questions about life at Marietta Mews." },
+  { question: "How do I enquire about availability?", answer: "Use the enquiry link below or email hello@mariettamews.com. We will share the latest availability and next steps." },
 ];
 
 export default function CottagesPage() {
@@ -63,7 +63,7 @@ export default function CottagesPage() {
           <Image
             className="cottage-scene"
             src="/media/Zooming_into_cottage_scene_details_2K_20261027160207.jpg"
-            alt="Aerial view of Marietta Muse cottages surrounded by gardens and tree-lined roads"
+            alt="Aerial view of Marietta Mews cottages surrounded by gardens and tree-lined roads"
             width={2752}
             height={1536}
             priority
@@ -75,14 +75,14 @@ export default function CottagesPage() {
         <div className="cottage-scene-shade" aria-hidden="true" />
 
         <header className="cottage-header">
-          <button className="cottage-brand" type="button" onClick={returnToMasterplan} aria-label="Return to the master plan"><span>M</span><b>Marietta Muse</b></button>
+          <button className="cottage-brand" type="button" onClick={returnToMasterplan} aria-label="Return to the master plan"><span>M</span><b>Marietta Mews</b></button>
           <SiteNav className="cottage-desktop-nav" rentalsHref="/cottages" active="rentals" />
-          <a href="mailto:hello@mariettamuse.com">Enquire <ArrowUpRight size={13} /></a>
+          <a href="mailto:hello@mariettamews.com">Enquire <ArrowUpRight size={13} /></a>
           <button className="cottage-hamburger" type="button" aria-label="Open cottage navigation" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><Menu size={17} strokeWidth={1.5} /></button>
         </header>
 
         <div className={`mobile-menu cottage-mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
-          <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
+          <div className="mobile-menu-head"><span>Marietta Mews</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
           <nav aria-label="Cottage navigation">
             <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</Link>
           <Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</Link>
@@ -165,8 +165,8 @@ export default function CottagesPage() {
         </article>
 
         <div className="cottage-cta">
-          <p>Marietta Muse, Oklahoma</p>
-          <a href="mailto:hello@mariettamuse.com">Enquire about a cottage <ArrowUpRight size={15} /></a>
+          <p>Marietta Mews, Oklahoma</p>
+          <a href="mailto:hello@mariettamews.com">Enquire about a cottage <ArrowUpRight size={15} /></a>
         </div>
       </section>
 
@@ -192,8 +192,8 @@ export default function CottagesPage() {
         <div className="contact-intro">
           <div className="section-kicker light">Contact us</div>
           <h2>Let&apos;s find your<br /><em>place here.</em></h2>
-          <p>Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Muse.</p>
-          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+          <p>Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Mews.</p>
+          <a href="mailto:hello@mariettamews.com">hello@mariettamews.com</a>
         </div>
         <EnquiryForm variant="home" formSource="Cottages FAQ Form (/cottages#contact)" pagePath="/cottages#contact" />
       </section>
@@ -201,10 +201,10 @@ export default function CottagesPage() {
       <footer className="cottage-site-footer">
         <div className="cottage-footer-top">
           <div>
-            <p>Marietta Muse <span>·</span> Oklahoma</p>
+            <p>Marietta Mews <span>·</span> Oklahoma</p>
             <h2>Find your<br /><em>place here.</em></h2>
           </div>
-          <a href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={15} /></a>
+          <a href="mailto:hello@mariettamews.com">Start a conversation <ArrowUpRight size={15} /></a>
         </div>
         <nav aria-label="Cottage footer navigation">
           <a href="#exterior">Outside in</a>
@@ -212,7 +212,7 @@ export default function CottagesPage() {
           <a href="#craft">Materials</a>
           <button type="button" onClick={returnToMasterplan}>Back to masterplan</button>
         </nav>
-        <div className="cottage-footer-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
+        <div className="cottage-footer-bottom"><span>Marietta Mews</span><span>A simpler tomorrow</span><span>© 2026</span></div>
       </footer>
     </main>
   );

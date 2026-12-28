@@ -40,10 +40,10 @@ export default function LocationPage() {
     <main className="location-page">
       <header className="location-header">
         <Link className="location-brand" href="/#masterplan" aria-label="Back to masterplan">
-          <span>M</span><b>Marietta Muse</b>
+          <span>M</span><b>Marietta Mews</b>
         </Link>
         <SiteNav active="location" />
-        <a className="location-enquire" href="mailto:hello@mariettamuse.com" aria-label="Enquire">
+        <a className="location-enquire" href="mailto:hello@mariettamews.com" aria-label="Enquire">
           Enquire <ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <MobileSiteNav />
@@ -55,13 +55,13 @@ export default function LocationPage() {
             <source media="(max-width: 767px)" srcSet="/media/location-regional-map-mobile.webp" />
             <img
               src="/media/location-regional-map-desktop.webp"
-              alt="Regional map showing Marietta Muse between Marietta, Thackerville, Lake Murray and the Red River"
+              alt="Regional map showing Marietta Mews between Marietta, Thackerville, Lake Murray and the Red River"
             />
           </picture>
           <div className="location-map-shade" />
-          <div className="location-site-marker" aria-label="Marietta Muse at 16983 Tabler Road">
+          <div className="location-site-marker" aria-label="Marietta Mews at 16983 Tabler Road">
             <i><MapPin size={15} aria-hidden="true" /></i>
-            <div><b>Marietta Muse</b><span>16983 Tabler Rd</span></div>
+            <div><b>Marietta Mews</b><span>16983 Tabler Rd</span></div>
           </div>
         </div>
         <div className="location-hero-copy">
@@ -85,7 +85,7 @@ export default function LocationPage() {
           <h2 id="lx-title">A place to <em>come back to.</em></h2>
           <p>
             Start close to home. The lake, open country and an easy route to North Texas are all part of the
-            landscape around Marietta Muse.
+            landscape around Marietta Mews.
           </p>
         </div>
         <dl className="lx-facts">
@@ -101,7 +101,7 @@ export default function LocationPage() {
 
       <section className="lx-nearby" aria-labelledby="lx-nearby-title">
         <div className="lx-nearby-head">
-          <span className="lx-kicker">Around Marietta Muse</span>
+          <span className="lx-kicker">Around Marietta Mews</span>
           <h2 id="lx-nearby-title">
             Everything you need,<br /><em>a short drive away.</em>
           </h2>
@@ -152,8 +152,8 @@ export default function LocationPage() {
         <Link href="/#masterplan">
           <ArrowLeft size={14} aria-hidden="true" /> Back to masterplan
         </Link>
-        <span>Marietta Muse · A simpler tomorrow</span>
-        <a href="mailto:hello@mariettamuse.com" aria-label="Start a conversation">
+        <span>Marietta Mews · A simpler tomorrow</span>
+        <a href="mailto:hello@mariettamews.com" aria-label="Start a conversation">
           Start a conversation <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </footer>

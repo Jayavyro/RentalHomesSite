@@ -226,9 +226,9 @@ function InteriorTour() {
   return (
     <main className={`interior-page ${showPhoto ? "is-photo" : "is-film"}`}>
       <header className="interior-header">
-        <Link className="interior-brand" href="/cottages/two-bedroom"><span>M</span><b>Marietta Muse</b></Link>
+        <Link className="interior-brand" href="/cottages/two-bedroom"><span>M</span><b>Marietta Mews</b></Link>
         <SiteNav active="rentals" />
-        <a className="interior-enquire" href="mailto:hello@mariettamuse.com?subject=Two-bedroom%20cottage%20enquiry">Enquire <ArrowUpRight size={13} /></a>
+        <a className="interior-enquire" href="mailto:hello@mariettamews.com?subject=Two-bedroom%20cottage%20enquiry">Enquire <ArrowUpRight size={13} /></a>
         <MobileSiteNav />
       </header>
 

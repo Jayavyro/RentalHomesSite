@@ -3,7 +3,7 @@ import AnalyticsTracker from "./components/AnalyticsTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Marietta Muse — A Quieter Kind of Home",
+  title: "Marietta Mews — A Quieter Kind of Home",
   description: "Thoughtfully designed tiny homes in a nature-connected community in Marietta, Oklahoma.",
 };
 

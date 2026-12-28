@@ -8,7 +8,7 @@ import styles from "./login.module.css";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@mariettamuse.com");
+  const [email, setEmail] = useState("admin@mariettamews.com");
   const [password, setPassword] = useState("Marietta2026!");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -54,7 +54,7 @@ export default function LoginPage() {
           </div>
         </div>
         <Link className={styles.backBtn} href="/#masterplan">
-          <ArrowLeft size={14} /> Back to Marietta Muse
+          <ArrowLeft size={14} /> Back to Marietta Mews
         </Link>
       </header>
 
@@ -78,7 +78,7 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@mariettamuse.com"
+                placeholder="admin@mariettamews.com"
                 required
               />
             </label>
@@ -107,7 +107,7 @@ export default function LoginPage() {
               <span>Pre-filled Demo Credentials</span>
             </div>
             <div className={styles.credPills}>
-              <code>admin@mariettamuse.com</code>
+              <code>admin@mariettamews.com</code>
               <code>Marietta2026!</code>
             </div>
           </div>

@@ -1,4 +1,4 @@
-# Marietta Muse — Login Analytics Dashboard, Lead Attribution, SEO & AI SEO Plan
+# Marietta Mews — Login Analytics Dashboard, Lead Attribution, SEO & AI SEO Plan
 
 > [!IMPORTANT]
 > This blueprint covers the complete architecture for:
@@ -86,7 +86,7 @@ We will replace the `action="mailto:..."` form submission with a real Next.js AP
 Notice that `src/app/page.tsx` already has `<a href="/login">Login</a>` in the footer sitemap. We will build:
 
 ### A. `/login` — Editorial Admin Sign-In
-- Styled in the Marietta Muse Masterplan theme (deep forest `#1a2b24`, warm ivory `#f2ecdf`, muted gold `#bfa75a`, Baskerville serif).
+- Styled in the Marietta Mews Masterplan theme (deep forest `#1a2b24`, warm ivory `#f2ecdf`, muted gold `#bfa75a`, Baskerville serif).
 - Email + Password authentication verified via signed HTTP-only session cookie (`ADMIN_EMAIL` & `ADMIN_PASSWORD` in `.env.local`).
 
 ### B. `/dashboard` — Protected Analytics & Lead Intelligence Dashboard
@@ -126,7 +126,7 @@ Notice that `src/app/page.tsx` already has `<a href="/login">Login</a>` in the f
 ## 5. Technical SEO & Dynamic Sitemaps
 
 ### A. Per-Page Metadata & OpenGraph (`src/app/**/page.tsx`)
-- Configure `metadataBase: new URL("https://mariettamuse.com")` in `src/app/layout.tsx`.
+- Configure `metadataBase: new URL("https://mariettamews.com")` in `src/app/layout.tsx`.
 - Rich `title`, `description`, `keywords`, `alternates.canonical`, `openGraph` images, and `twitter:card` (`summary_large_image`) for all 8 routes:
   - `/` (Masterplan & Vision)
   - `/cottages` (Cottage Collection & FAQs)
@@ -142,22 +142,22 @@ Notice that `src/app/page.tsx` already has `<a href="/login">Login</a>` in the f
 ### C. Dynamic `src/app/robots.ts` (`/robots.ts` → `/robots.txt`)
 - Allows all search crawlers AND AI search crawlers (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`, `Google-Extended`) on public routes.
 - Disallows `/login`, `/dashboard`, and `/api/`.
-- Points directly to `Sitemap: https://mariettamuse.com/sitemap.xml`.
+- Points directly to `Sitemap: https://mariettamews.com/sitemap.xml`.
 
 ---
 
 ## 6. AI SEO / Generative Engine Optimization (GEO)
 
-To ensure AI engines (**ChatGPT Search, Perplexity, Google AI Overviews, Claude, Gemini**) cite and recommend Marietta Muse accurately when users ask about *"tiny homes or cottages near Marietta Oklahoma / Lake Murray / WinStar Casino / North Texas border"*:
+To ensure AI engines (**ChatGPT Search, Perplexity, Google AI Overviews, Claude, Gemini**) cite and recommend Marietta Mews accurately when users ask about *"tiny homes or cottages near Marietta Oklahoma / Lake Murray / WinStar Casino / North Texas border"*:
 
 ### A. `public/llms.txt` & `public/llms-full.txt` (The AI Crawler Standard)
-- **`/llms.txt`**: Concise, structured markdown index of Marietta Muse—community concept (65% dedicated open nature), exact location (`16983 Tabler Rd, Marietta, OK`), proximity (`~15 min to I-35 & Texas border`, `~15 min to Lake Murray State Park`, `~20 min to WinStar World Casino & Resort`), cottage configurations (**1 BHK** and **2 BHK** room-by-room specs), and direct contact (`hello@mariettamuse.com`).
+- **`/llms.txt`**: Concise, structured markdown index of Marietta Mews—community concept (65% dedicated open nature), exact location (`16983 Tabler Rd, Marietta, OK`), proximity (`~15 min to I-35 & Texas border`, `~15 min to Lake Murray State Park`, `~20 min to WinStar World Casino & Resort`), cottage configurations (**1 BHK** and **2 BHK** room-by-room specs), and direct contact (`hello@mariettamews.com`).
 - **`/llms-full.txt`**: Complete fact sheet with full FAQ answers, room-by-room descriptions, architectural materials (sage siding, standing-seam metal roof, cedar decks), and enquiry instructions for zero-hallucination AI answers.
 
 ### B. Rich Schema.org JSON-LD Graph (`src/app/components/StructuredData.tsx`)
 Injected into `<head>` across the site:
 1. **`RealEstateProject` / `Place` / `LocalBusiness`**:
-   - Name: *Marietta Muse*
+   - Name: *Marietta Mews*
    - Address: *16983 Tabler Rd, Marietta, OK 73448, USA*
    - GeoCoordinates & areaServed (*Marietta, Thackerville, Love County, Southern Oklahoma, North Texas / DFW Corridor*)
 2. **`Accommodation` / `House` / `Product` Schema for 1 BHK & 2 BHK Cottages**:

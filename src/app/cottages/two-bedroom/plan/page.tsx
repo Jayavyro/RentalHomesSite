@@ -30,9 +30,9 @@ export default function TwoBedroomPlanPage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className={styles.brand} href="/cottages/two-bedroom"><span>M</span><b>Marietta Muse</b></Link>
+        <Link className={styles.brand} href="/cottages/two-bedroom"><span>M</span><b>Marietta Mews</b></Link>
         <SiteNav active="rentals" />
-        <a className={styles.enquire} href="mailto:hello@mariettamuse.com?subject=Two-bedroom%20cottage%20enquiry">Enquire <ArrowUpRight size={13} /></a>
+        <a className={styles.enquire} href="mailto:hello@mariettamews.com?subject=Two-bedroom%20cottage%20enquiry">Enquire <ArrowUpRight size={13} /></a>
         <MobileSiteNav />
       </header>
 
@@ -79,7 +79,7 @@ export default function TwoBedroomPlanPage() {
             <p>Take the interior tour, or ask us about availability.</p>
             <div className={styles.ctaActions}>
               <Link href="/cottages/two-bedroom/interior">Take interior tour <Play size={12} fill="currentColor" /></Link>
-              <a href="mailto:hello@mariettamuse.com?subject=Two-bedroom%20cottage%20enquiry">Ask about availability <ArrowUpRight size={13} /></a>
+              <a href="mailto:hello@mariettamews.com?subject=Two-bedroom%20cottage%20enquiry">Ask about availability <ArrowUpRight size={13} /></a>
             </div>
           </div>
         </div>
@@ -89,16 +89,16 @@ export default function TwoBedroomPlanPage() {
         <div className="contact-intro">
           <div className="section-kicker light">Contact us</div>
           <h2>Let&apos;s find your<br /><em>place here.</em></h2>
-          <p>Tell us a little about what you are looking for. We will help you explore the two-bedroom plan, availability and life at Marietta Muse.</p>
-          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+          <p>Tell us a little about what you are looking for. We will help you explore the two-bedroom plan, availability and life at Marietta Mews.</p>
+          <a href="mailto:hello@mariettamews.com">hello@mariettamews.com</a>
         </div>
         <EnquiryForm variant="home" formSource="Two-bedroom Plan Form (/cottages/two-bedroom/plan#contact)" pagePath="/cottages/two-bedroom/plan#contact" />
       </section>
 
       <footer className="cottage-site-footer">
-        <div className="cottage-footer-top"><div><p>Marietta Muse <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={15} /></a></div>
+        <div className="cottage-footer-top"><div><p>Marietta Mews <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamews.com">Start a conversation <ArrowUpRight size={15} /></a></div>
         <nav aria-label="Two-bedroom plan footer navigation"><Link href="/cottages">All cottages</Link><Link href="/cottages/two-bedroom">Two-bedroom cottage</Link><Link href="/location">Location</Link><Link href="/contact">Contact</Link><Link href="/#masterplan">Back to masterplan</Link></nav>
-        <div className="cottage-footer-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
+        <div className="cottage-footer-bottom"><span>Marietta Mews</span><span>A simpler tomorrow</span><span>© 2026</span></div>
       </footer>
     </main>
   );

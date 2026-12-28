@@ -225,7 +225,7 @@ export function classifySource(referrer: string, utmSource?: string): string {
   if (src.includes("google") || ref.includes("google.")) return "Google Search";
   if (src.includes("bing") || ref.includes("bing.com")) return "Bing Search";
   if (utmSource) return `Campaign (${utmSource})`;
-  if (!ref || ref.includes("localhost") || ref.includes("mariettamuse.com")) return "Direct";
+  if (!ref || ref.includes("localhost") || ref.includes("mariettamews.com")) return "Direct";
   try {
     const url = new URL(referrer);
     return url.hostname.replace(/^www\./, "");

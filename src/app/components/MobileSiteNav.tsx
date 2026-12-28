@@ -11,7 +11,7 @@ export default function MobileSiteNav() {
     <>
       <button className="standard-mobile-nav" type="button" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={17} /></button>
       <div className={`mobile-menu standard-mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
-        <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}><X size={18} /></button></div>
+        <div className="mobile-menu-head"><span>Marietta Mews</span><button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}><X size={18} /></button></div>
         <nav aria-label="Mobile navigation">
           <Link href="/#vision" onClick={() => setOpen(false)}><span>01</span>Design &amp; Layout</Link>
           <Link href="/cottages" onClick={() => setOpen(false)}><span>02</span>Rentals</Link>

@@ -6,12 +6,12 @@ import MobileSiteNav from "../components/MobileSiteNav";
 import EnquiryForm from "../components/EnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Contact · Marietta Muse",
-  description: "Get in touch about cottages, rentals and visiting Marietta Muse in Marietta, Oklahoma.",
+  title: "Contact · Marietta Mews",
+  description: "Get in touch about cottages, rentals and visiting Marietta Mews in Marietta, Oklahoma.",
 };
 
 const details = [
-  { icon: Mail, label: "Email", value: "hello@mariettamuse.com", href: "mailto:hello@mariettamuse.com" },
+  { icon: Mail, label: "Email", value: "hello@mariettamews.com", href: "mailto:hello@mariettamews.com" },
   { icon: MapPin, label: "Visit", value: "16983 Tabder Rd, Marietta, OK", href: "https://www.google.com/maps/search/?api=1&query=16983+Tabder+Rd%2C+Marietta%2C+OK" },
   { icon: Clock, label: "Response time", value: "Within one business day" },
 ];
@@ -21,10 +21,10 @@ export default function ContactPage() {
     <main className="contact-page">
       <header className="location-header">
         <Link className="location-brand" href="/#masterplan" aria-label="Back to masterplan">
-          <span>M</span><b>Marietta Muse</b>
+          <span>M</span><b>Marietta Mews</b>
         </Link>
         <SiteNav active="contact" />
-        <a className="location-enquire" href="mailto:hello@mariettamuse.com" aria-label="Email us">
+        <a className="location-enquire" href="mailto:hello@mariettamews.com" aria-label="Email us">
           Email us <ArrowUpRight size={13} aria-hidden="true" />
         </a>
         <MobileSiteNav />
@@ -35,7 +35,7 @@ export default function ContactPage() {
           <span className="cp-kicker">Contact us</span>
           <h1>Let’s find your<br /><em>place here.</em></h1>
           <p>
-            Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Muse.
+            Tell us a little about what you are looking for. We will help you explore cottages, availability and life at Marietta Mews.
           </p>
           <ul className="cp-details">
             {details.map(({ icon: Icon, label, value, href }) => (
@@ -61,8 +61,8 @@ export default function ContactPage() {
 
       <footer className="location-footer">
         <Link href="/#masterplan"><ArrowLeft size={14} aria-hidden="true" /> Back to masterplan</Link>
-        <span>Marietta Muse · A simpler tomorrow</span>
-        <a href="mailto:hello@mariettamuse.com" aria-label="Start a conversation">
+        <span>Marietta Mews · A simpler tomorrow</span>
+        <a href="mailto:hello@mariettamews.com" aria-label="Start a conversation">
           Start a conversation <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </footer>

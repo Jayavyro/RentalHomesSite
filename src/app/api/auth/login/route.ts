@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@mariettamuse.com";
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@mariettamews.com";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Marietta2026!";
 export const AUTH_COOKIE = "marietta_admin_token";
 
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
     if (email !== ADMIN_EMAIL.toLowerCase() || password !== ADMIN_PASSWORD) {
       return NextResponse.json(
-        { ok: false, error: "Invalid email or password. Use admin@mariettamuse.com / Marietta2026!" },
+        { ok: false, error: "Invalid email or password. Use admin@mariettamews.com / Marietta2026!" },
         { status: 401 }
       );
     }

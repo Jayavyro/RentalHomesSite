@@ -303,7 +303,7 @@ export default function DashboardPage() {
   const exportMarkdownReport = () => {
     if (!db) return;
     const lines: string[] = [
-      "# Marietta Muse — Visitor & Lead Attribution Report",
+      "# Marietta Mews — Visitor & Lead Attribution Report",
       `Generated: ${new Date().toLocaleString()}`,
       "",
       "## 1. Executive KPIs",
@@ -351,7 +351,7 @@ export default function DashboardPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `marietta-muse-telemetry-${new Date().toISOString().slice(0, 10)}.md`;
+    a.download = `marietta-mews-telemetry-${new Date().toISOString().slice(0, 10)}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -452,7 +452,7 @@ export default function DashboardPage() {
         <header className={styles.topbar}>
           <div className={styles.titleBlock}>
             <span className={styles.breadcrumb}>
-              Marietta Muse <i>/</i>{" "}
+              Marietta Mews <i>/</i>{" "}
               {activeTab === "overview"
                 ? "Executive Telemetry"
                 : activeTab === "cottages"

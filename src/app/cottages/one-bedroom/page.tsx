@@ -14,14 +14,14 @@ export default function OneBedroomPage() {
   return (
     <main className={`one-bedroom-page one-bedroom-original ${styles.twoBedroom}`}>
       <header className="one-bedroom-header">
-        <Link className="one-bedroom-brand" href="/cottages"><span>M</span><b>Marietta Muse</b></Link>
+        <Link className="one-bedroom-brand" href="/cottages"><span>M</span><b>Marietta Mews</b></Link>
         <SiteNav className="one-bedroom-nav" active="rentals" />
-        <a className="one-bedroom-enquire" href="mailto:hello@mariettamuse.com">Enquire <ArrowUpRight size={13} /></a>
+        <a className="one-bedroom-enquire" href="mailto:hello@mariettamews.com">Enquire <ArrowUpRight size={13} /></a>
         <button className="one-bedroom-menu" type="button" aria-label="Open navigation" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><Menu size={17} /></button>
       </header>
 
       <div className={`mobile-menu cottage-mobile-menu ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
-        <div className="mobile-menu-head"><span>Marietta Muse</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
+        <div className="mobile-menu-head"><span>Marietta Mews</span><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X size={18} /></button></div>
         <nav aria-label="One-bedroom navigation">
           <Link href="/#masterplan" onClick={() => setMobileMenuOpen(false)}><span>01</span>Design &amp; Layout</Link>
           <Link href="/cottages" onClick={() => setMobileMenuOpen(false)}><span>02</span>Rentals</Link>
@@ -40,12 +40,12 @@ export default function OneBedroomPage() {
           <span>An open living heart, a private bedroom and the practical spaces everyday life needs—considered as one calm, complete home.</span>
           <div className="two-bedroom-actions">
             <Link className="two-bedroom-see-plan" href="/cottages/one-bedroom/plan">See plan <Expand size={13} /></Link>
-            <a href="mailto:hello@mariettamuse.com?subject=One-bedroom%20cottage%20enquiry">Ask about availability <ArrowUpRight size={13} /></a>
+            <a href="mailto:hello@mariettamews.com?subject=One-bedroom%20cottage%20enquiry">Ask about availability <ArrowUpRight size={13} /></a>
           </div>
         </div>
 
         <picture className="one-bedroom-visual">
-          <Image src="/media/cottages/one-bedroom-cutout-new.png" alt="Cutaway view of the Marietta Muse one-bedroom cottage showing its bedroom, bathroom, kitchen, living space and deck" width={1678} height={937} priority unoptimized sizes="(max-width: 760px) 102vw, 55vw" />
+          <Image src="/media/cottages/one-bedroom-cutout-new.png" alt="Cutaway view of the Marietta Mews one-bedroom cottage showing its bedroom, bathroom, kitchen, living space and deck" width={1678} height={937} priority unoptimized sizes="(max-width: 760px) 102vw, 55vw" />
         </picture>
         <details className="cottage-visual-info">
           <summary aria-label="About the one-bedroom reference image">i</summary>
@@ -69,16 +69,16 @@ export default function OneBedroomPage() {
         <div className="contact-intro">
           <div className="section-kicker light">Contact us</div>
           <h2>Let&apos;s find your<br /><em>place here.</em></h2>
-          <p>Tell us a little about what you are looking for. We will help you explore this one-bedroom cottage, availability and life at Marietta Muse.</p>
-          <a href="mailto:hello@mariettamuse.com">hello@mariettamuse.com</a>
+          <p>Tell us a little about what you are looking for. We will help you explore this one-bedroom cottage, availability and life at Marietta Mews.</p>
+          <a href="mailto:hello@mariettamews.com">hello@mariettamews.com</a>
         </div>
         <EnquiryForm variant="home" formSource="One-bedroom Cottage Form (/cottages/one-bedroom#contact)" pagePath="/cottages/one-bedroom#contact" />
       </section>
 
       <footer className="cottage-site-footer">
-        <div className="cottage-footer-top"><div><p>Marietta Muse <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamuse.com">Start a conversation <ArrowUpRight size={15} /></a></div>
+        <div className="cottage-footer-top"><div><p>Marietta Mews <span>·</span> Oklahoma</p><h2>Find your<br /><em>place here.</em></h2></div><a href="mailto:hello@mariettamews.com">Start a conversation <ArrowUpRight size={15} /></a></div>
         <nav aria-label="One-bedroom footer navigation"><Link href="/cottages">All cottages</Link><Link href="/cottages/one-bedroom/plan">See the plan</Link><Link href="/location">Location</Link><Link href="/contact">Contact</Link><Link href="/#masterplan">Back to masterplan</Link></nav>
-        <div className="cottage-footer-bottom"><span>Marietta Muse</span><span>A simpler tomorrow</span><span>© 2026</span></div>
+        <div className="cottage-footer-bottom"><span>Marietta Mews</span><span>A simpler tomorrow</span><span>© 2026</span></div>
       </footer>
     </main>
   );
