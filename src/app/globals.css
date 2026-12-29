@@ -1060,3 +1060,5 @@ p { font-size: calc(1em + 1px) !important; }
 .render-note-dark{color:#352d24;text-shadow:0 1px 2px rgba(255,255,255,.8)}@media(max-width:760px){.render-note-dark{position:relative;right:auto;bottom:auto;align-self:flex-end;justify-self:end;margin:4px 12px}}
 
 
+
+@media(max-width:760px){.section-kicker{font-size:9px}}
