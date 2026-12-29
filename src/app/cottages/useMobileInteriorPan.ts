@@ -10,7 +10,8 @@ const RESUME_AFTER_MS = 3000;
 
 /**
  * Plays a wide image on narrow screens: from the center to the right edge,
- * across to the left edge, and back. Touching it pauses the pan for a moment.
+ * across to the left edge, and back. Touching or dragging it pauses the pan, which then
+ * carries on from where it was left: to the right first, then to the left.
  */
 export function useMobileInteriorPan(
   active: boolean,
@@ -79,13 +80,16 @@ export function useMobileInteriorPan(
       }, delay);
     };
 
-    const pause = () => playAfter(RESUME_AFTER_MS);
+    // After a drag, carry on from the new position, heading right first.
+    const pause = () => playAfter(RESUME_AFTER_MS, () => { toRight = true; });
 
-    // Waits out the crossfade from the opening film, then starts from the center.
-    playAfter(1200, () => {
+    const moveToStart = () => {
       const { left, right } = range();
       element.scrollLeft = (left + right) / 2;
-    });
+    };
+
+    // Waits out the crossfade from the opening film, then starts panning to the right.
+    playAfter(1200, moveToStart);
 
     const events = ["pointerdown", "touchstart", "touchmove", "wheel"] as const;
     events.forEach((name) => element.addEventListener(name, pause, { passive: true }));
