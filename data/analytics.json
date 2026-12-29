@@ -831,7 +831,7 @@
     "sess_my8qj1d4_jjlqs": {
       "sessionId": "sess_my8qj1d4_jjlqs",
       "firstSeen": "2026-12-29T13:21:42.202Z",
-      "lastSeen": "2026-12-29T14:38:01.165Z",
+      "lastSeen": "2026-12-29T15:56:27.092Z",
       "referrer": "Direct",
       "sourceLabel": "Direct",
       "landingPage": "/",
@@ -863,6 +863,20 @@
           "type": "page_view",
           "path": "/",
           "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1798559783700_7c56",
+          "timestamp": "2026-12-29T15:56:23.700Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1798559787092_9y7v",
+          "timestamp": "2026-12-29T15:56:27.092Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Play intro with sound\""
         }
       ],
       "submittedLeadIds": []
