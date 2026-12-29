@@ -111,6 +111,11 @@
 
 .details :global(.cottage-material-image) { padding: 0; }
 
+/* Laptops: keep the exploded view within the screen height. */
+@media (min-width: 761px) and (max-width: 1680px) {
+  .details :global(.cottage-material-image) { width: min(100%, 520px); justify-self: center; }
+}
+
 .details :global(.cottage-layout-row .cottage-detail-copy > span),
 .details :global(.cottage-material-card .cottage-detail-copy > span) {
   margin-bottom: 20px;
