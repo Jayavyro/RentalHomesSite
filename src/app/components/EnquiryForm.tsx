@@ -2,7 +2,6 @@
 
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
-import { getOrCreateSessionId } from "./AnalyticsTracker";
 
 type EnquiryFormProps = {
   variant: "home" | "contact";
@@ -30,12 +29,10 @@ export default function EnquiryForm({ variant, formSource, pagePath }: EnquiryFo
     setErrorMsg("");
 
     try {
-      const sessionId = getOrCreateSessionId();
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sessionId,
           website: String(formData.get("website") || ""),
           name,
           email,

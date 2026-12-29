@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { AUTH_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
-import { createLead, listLeads } from "@/lib/analytics-store";
+import { createLead, deleteExpiredRateLimits, listLeads } from "@/lib/analytics-store";
 import { isRateLimited, tooManyRequests } from "@/lib/rate-limit";
 
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -42,7 +42,6 @@ export async function POST(request: Request) {
     if (await isRateLimited(request, "leads", 5, 10 * 60)) return tooManyRequests();
 
     const leadId = await createLead({
-      sessionId: text(body.sessionId, 80) || `sess_anon_${crypto.randomUUID()}`,
       name,
       email,
       phone: text(body.phone, 40) || undefined,
@@ -52,6 +51,9 @@ export async function POST(request: Request) {
       pagePath: text(body.pagePath, 200) || "/contact",
       referrer: text(body.referrer, 500),
     });
+
+    // Occasional cleanup, run after the response is sent. No scheduled job is needed.
+    if (Math.random() < 0.05) after(deleteExpiredRateLimits);
 
     return NextResponse.json({ ok: true, leadId });
   } catch (error) {

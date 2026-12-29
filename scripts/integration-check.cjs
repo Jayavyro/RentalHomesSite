@@ -42,14 +42,9 @@ async function main() {
 
   const dashboard = await fetch(`${base}/dashboard`, { headers: { cookie }, redirect: "manual" });
   assert.equal(dashboard.status, 200);
-  const sessionId = `sess_check_${Date.now()}`;
-  const track = await post("/api/analytics/track", { sessionId, type: "page_view", path: "/cottages/two-bedroom/plan" });
-  assert.equal(track.status, 200);
-  assert.equal((await track.json()).preferredCottage, "2BHK");
-
   const name = `Integration Check ${Date.now()}`;
   const lead = await post("/api/leads", {
-    sessionId, name, email: "check@example.com", interest: "Rental availability",
+    name, email: "check@example.com", interest: "2 BHK · Two-Bedroom Cottage",
     message: "Test submission", pagePath: "/contact", formSource: "Contact Page (/contact)",
   });
   assert.equal(lead.status, 200);
@@ -58,7 +53,7 @@ async function main() {
   assert.equal(list.matching, 1);
   assert.equal(list.leads[0].id, leadId);
   assert.equal(list.leads[0].preferredCottage, "2BHK");
-  assert.equal(list.leads[0].journeySnapshot.length, 2);
+  assert.equal(list.leads[0].journeySnapshot.length, 0);
   const none = await (await fetch(`${base}/api/leads?q=${encodeURIComponent(name)}&filter=1BHK`, { headers: { cookie } })).json();
   assert.equal(none.matching, 0);
 
@@ -70,7 +65,7 @@ async function main() {
     limited ||= (await post("/api/leads", { name, email: "check@example.com" })).status === 429;
   }
   assert(limited);
-  console.log("PASS: dashboard guard, login, tracking, lead save and listing, spam trap, and rate limit");
+  console.log("PASS: dashboard guard, login, lead save and listing, spam trap, and rate limit");
 }
 
 main().catch((error) => {

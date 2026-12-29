@@ -26,8 +26,7 @@ npx supabase db push
 The home and contact forms submit to `/api/leads`. Enquiries are saved in Supabase and listed at `/dashboard` (sign in at `/login`), which refreshes every 10 seconds. Enquiries are not emailed to anyone.
 
 - **Enquiries** are kept permanently.
-- **Visitor summaries** (page views and tour rooms, at most 40 steps) are deleted after 30 days without a visit, to fit the free plan.
-- **Traffic and click reports** are in Google Analytics, set up through Google Tag Manager. The app sends `site_click` and `tour_room` events with `label` and `cottage`. It uses cookies, so check whether your visitors need a consent notice.
+- **Traffic and click reports** are in Google Analytics, set up through Google Tag Manager. The app sends `site_click` and `tour_room` events with `label` and `cottage`. Visitor behaviour is not stored in the database. It uses cookies, so check whether your visitors need a consent notice.
 - **Backups:** Supabase's free plan has none. Export the `leads` table regularly (Table Editor, Export to CSV), or upgrade to Pro. A free project also pauses after a week without use.
 
 To change the database, run `npx supabase migration new <name>`, write the SQL in the new file under `supabase/migrations`, make the matching change in `src/db/schema.ts`, then run `npx supabase db push`.
