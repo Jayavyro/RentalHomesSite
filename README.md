@@ -15,7 +15,10 @@ Put these in `.env.local` on your computer (copy `.env.example`) and in your hos
 Then create the tables once:
 
 ```bash
-npm run db:migrate
+npx supabase login
+npx supabase link --project-ref ufbsjnemeaqvagufftma
+npx supabase db push --dry-run
+npx supabase db push
 ```
 
 ## Enquiries and data
@@ -27,7 +30,7 @@ The home and contact forms submit to `/api/leads`. Enquiries are saved in Supaba
 - **Traffic and click reports** are in Google Analytics, when it is turned on. It uses cookies, so check whether your visitors need a consent notice.
 - **Backups:** Supabase's free plan has none. Export the `leads` table regularly (Table Editor, Export to CSV), or upgrade to Pro. A free project also pauses after a week without use.
 
-After changing `src/db/schema.ts`, run `npm run db:generate` and then `npm run db:migrate`.
+To change the database, run `npx supabase migration new <name>`, write the SQL in the new file under `supabase/migrations`, make the matching change in `src/db/schema.ts`, then run `npx supabase db push`.
 
 To test, build and then run `node scripts/integration-check.cjs` with `DATABASE_URL` pointing to a test database. It writes a test enquiry.
 

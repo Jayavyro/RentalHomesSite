@@ -14,15 +14,15 @@ CREATE TABLE "leads" (
 	"preferred_cottage" text NOT NULL,
 	"journey_snapshot" jsonb DEFAULT '[]'::jsonb NOT NULL
 );
---> statement-breakpoint
-ALTER TABLE "leads" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+
+ALTER TABLE "leads" ENABLE ROW LEVEL SECURITY;
 CREATE TABLE "rate_limits" (
 	"key" text PRIMARY KEY NOT NULL,
 	"count" integer NOT NULL,
 	"reset_at" timestamp with time zone NOT NULL
 );
---> statement-breakpoint
-ALTER TABLE "rate_limits" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+
+ALTER TABLE "rate_limits" ENABLE ROW LEVEL SECURITY;
 CREATE TABLE "sessions" (
 	"session_id" text PRIMARY KEY NOT NULL,
 	"first_seen" timestamp with time zone DEFAULT now() NOT NULL,
@@ -40,7 +40,9 @@ CREATE TABLE "sessions" (
 	"score_2bhk" integer DEFAULT 0 NOT NULL,
 	"journey" jsonb DEFAULT '[]'::jsonb NOT NULL
 );
---> statement-breakpoint
-ALTER TABLE "sessions" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
-CREATE INDEX "leads_created_at_idx" ON "leads" USING btree ("created_at");--> statement-breakpoint
+
+ALTER TABLE "sessions" ENABLE ROW LEVEL SECURITY;
+CREATE INDEX "leads_created_at_idx" ON "leads" USING btree ("created_at");
 CREATE INDEX "sessions_last_seen_idx" ON "sessions" USING btree ("last_seen");
+-- Only the app's server reads and writes these tables. Keep the public API out.
+revoke all on table public.leads, public.sessions, public.rate_limits from anon, authenticated;
