@@ -36,6 +36,7 @@ export default function EnquiryForm({ variant, formSource, pagePath }: EnquiryFo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId,
+          website: String(formData.get("website") || ""),
           name,
           email,
           phone: phone || undefined,
@@ -60,9 +61,16 @@ export default function EnquiryForm({ variant, formSource, pagePath }: EnquiryFo
     }
   };
 
+  // Off-screen field for catching spam bots. People never see or reach it.
+  const honeypot = (
+    <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+      style={{ position: "absolute", left: "-10000px", width: 1, height: 1 }} />
+  );
+
   if (variant === "home") {
     return (
       <form className="contact-form" onSubmit={handleSubmit}>
+        {honeypot}
         <label>
           <span>Your name</span>
           <input type="text" name="name" autoComplete="name" placeholder="Full name" required />
@@ -104,6 +112,7 @@ export default function EnquiryForm({ variant, formSource, pagePath }: EnquiryFo
   return (
     <form className="cp-form" onSubmit={handleSubmit} aria-label="Contact form">
       <h2>Send an enquiry</h2>
+      {honeypot}
       <div className="cp-row">
         <label htmlFor="name">
           <span>Your name</span>

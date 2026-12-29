@@ -1,14 +1,35 @@
 This is the Marietta Mews website and admin dashboard.
 
-## Enquiries and admin login
+## What you need to provide
 
-The home and contact forms submit to `/api/leads`. Successful submissions are saved to the analytics data file and appear in the dashboard's **Form Attribution** tab. Visit `/login` to sign in.
+Put these in `.env.local` on your computer (copy `.env.example`) and in your host's environment settings for the live site. Never commit real values.
 
-Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` as server environment variables. Copy `.env.example` to `.env.local` for local development and replace the sample values. Keep `.env.local` private. The login page never shows or pre-fills the password.
+| Setting | Required | Where to get it |
+|---|---|---|
+| `DATABASE_URL` | Yes | [supabase.com](https://supabase.com): create a free project, click **Connect**, copy the **Transaction pooler** string (port 6543) and put your database password in it. |
+| `ADMIN_EMAIL` | Yes | The email you will sign in to the dashboard with. |
+| `ADMIN_PASSWORD` | Yes | A strong password that you choose. |
+| `ADMIN_SESSION_SECRET` | Yes | A random string of 32 characters or more: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `NEXT_PUBLIC_GA_ID` | No | [analytics.google.com](https://analytics.google.com): Admin, Data streams, your web stream, **Measurement ID** (starts with `G-`). Rebuild the site after changing it. |
 
-The data file defaults to `data/analytics.json`. Set `ANALYTICS_DB_PATH` to an absolute path on a persistent writable volume in deployment. A read-only or ephemeral deployment cannot safely retain enquiries in this file store; the form returns an error when a write fails. For a multi-instance deployment, use a shared database backend before accepting production enquiries.
+Then create the tables once:
 
-The checked-in `data/analytics.json` includes demo analytics records. New installations with no data file start empty unless `SEED_DEMO_ANALYTICS=true` is set.
+```bash
+npm run db:migrate
+```
+
+## Enquiries and data
+
+The home and contact forms submit to `/api/leads`. Enquiries are saved in Supabase and listed at `/dashboard` (sign in at `/login`), which refreshes every 10 seconds. Enquiries are not emailed to anyone.
+
+- **Enquiries** are kept permanently.
+- **Visitor summaries** (page views and tour rooms, at most 40 steps) are deleted after 30 days without a visit, to fit the free plan.
+- **Traffic and click reports** are in Google Analytics, when it is turned on. It uses cookies, so check whether your visitors need a consent notice.
+- **Backups:** Supabase's free plan has none. Export the `leads` table regularly (Table Editor, Export to CSV), or upgrade to Pro. A free project also pauses after a week without use.
+
+After changing `src/db/schema.ts`, run `npm run db:generate` and then `npm run db:migrate`.
+
+To test, build and then run `node scripts/integration-check.cjs` with `DATABASE_URL` pointing to a test database. It writes a test enquiry.
 
 ## Getting Started
 

@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LogOut, Mail, Phone, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import type { AnalyticsDatabase, LeadRecord } from "@/lib/analytics-store";
+import { useEffect, useState } from "react";
+import type { LeadPage, LeadRecord } from "@/lib/analytics-store";
 import styles from "./dashboard.module.css";
 
 type CottageFilter = "ALL" | "1BHK" | "2BHK" | "Undecided";
 const PAGE_SIZE = 6;
+const REFRESH_MS = 10_000;
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [db, setDb] = useState<AnalyticsDatabase | null>(null);
+  const [data, setData] = useState<LeadPage | null>(null);
   const [connected, setConnected] = useState(false);
   const [authError, setAuthError] = useState(false);
   const [filter, setFilter] = useState<CottageFilter>("ALL");
@@ -21,54 +22,38 @@ export default function DashboardPage() {
   const [expandedLeadId, setExpandedLeadId] = useState<string | null>(null);
 
   useEffect(() => {
-    const source = new EventSource("/api/analytics/stream");
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
 
-    source.onopen = () => {
-      setConnected(true);
-      setAuthError(false);
-    };
-    source.onmessage = (event) => {
-      try {
-        setDb(JSON.parse(event.data) as AnalyticsDatabase);
-        setConnected(true);
-      } catch {
-        // Ignore malformed stream messages.
-      }
-    };
-    source.onerror = () => {
-      setConnected(false);
-      void fetch("/api/analytics/stream", { method: "HEAD" }).then((res) => {
-        if (res.status === 401) {
-          setAuthError(true);
-          source.close();
-          router.push("/login");
+    const load = async () => {
+      // Skip background tabs so an idle dashboard does not query the database all day.
+      if (!document.hidden) {
+        try {
+          const params = new URLSearchParams({ filter, q: search.trim(), limit: String(visibleCount) });
+          const res = await fetch(`/api/leads?${params}`, { signal: controller.signal });
+          if (res.status === 401) {
+            setAuthError(true);
+            router.push("/login");
+            return;
+          }
+          if (!res.ok) throw new Error("Request failed");
+          setData((await res.json()) as LeadPage);
+          setConnected(true);
+        } catch {
+          if (controller.signal.aborted) return;
+          setConnected(false);
         }
-      });
+      }
+      if (!controller.signal.aborted) timer = setTimeout(load, REFRESH_MS);
     };
 
-    return () => source.close();
-  }, [router]);
-
-  const leads = useMemo(() => {
-    return [...(db?.leads ?? [])].sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-  }, [db]);
-
-  const filteredLeads = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return leads.filter((lead) => {
-      if (filter !== "ALL" && lead.preferredCottage !== filter) return false;
-      if (!query) return true;
-      return [lead.name, lead.email, lead.phone, lead.interest, lead.message, lead.formSource]
-        .some((value) => value?.toLowerCase().includes(query));
-    });
-  }, [leads, filter, search]);
-
-  const counts = useMemo(() => ({
-    oneBedroom: leads.filter((lead) => lead.preferredCottage === "1BHK").length,
-    twoBedroom: leads.filter((lead) => lead.preferredCottage === "2BHK").length,
-  }), [leads]);
+    // A short delay so typing in the search box does not send a request per key.
+    timer = setTimeout(load, 250);
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [router, filter, search, visibleCount]);
 
   const changeFilter = (next: CottageFilter) => {
     setFilter(next);
@@ -106,22 +91,22 @@ export default function DashboardPage() {
             <p>Recent messages from people interested in Marietta Mews.</p>
           </div>
           <span className={`${styles.liveStatus} ${connected ? styles.liveStatusConnected : ""}`}>
-            <i aria-hidden="true" /> {connected ? "Live updates" : "Connecting"}
+            <i aria-hidden="true" /> {connected ? "Auto-refreshing" : "Connecting"}
           </span>
         </div>
 
         <section className={styles.summary} aria-label="Enquiry summary">
           <div className={styles.summaryItem}>
             <span>Total enquiries</span>
-            <strong>{leads.length}</strong>
+            <strong>{data?.total ?? 0}</strong>
           </div>
           <div className={styles.summaryItem}>
             <span>1 BHK interest</span>
-            <strong>{counts.oneBedroom}</strong>
+            <strong>{data?.oneBedroom ?? 0}</strong>
           </div>
           <div className={styles.summaryItem}>
             <span>2 BHK interest</span>
-            <strong>{counts.twoBedroom}</strong>
+            <strong>{data?.twoBedroom ?? 0}</strong>
           </div>
         </section>
 
@@ -129,7 +114,7 @@ export default function DashboardPage() {
           <div className={styles.sectionHeader}>
             <div>
               <span className={styles.eyebrow}>Messages</span>
-              <h2 id="enquiries-heading">All enquiries <span>({filteredLeads.length})</span></h2>
+              <h2 id="enquiries-heading">All enquiries <span>({data?.matching ?? 0})</span></h2>
             </div>
             <label className={styles.searchBox}>
               <Search size={16} aria-hidden="true" />
@@ -158,13 +143,13 @@ export default function DashboardPage() {
           </div>
 
           <div className={styles.leadList}>
-            {!db && <p className={styles.emptyState}>Loading enquiries…</p>}
-            {db && filteredLeads.length === 0 && (
+            {!data && <p className={styles.emptyState}>Loading enquiries…</p>}
+            {data && data.leads.length === 0 && (
               <p className={styles.emptyState}>
-                {leads.length === 0 ? "No enquiries yet. New messages will appear here." : "No enquiries match your search or filter."}
+                {data.total === 0 ? "No enquiries yet. New messages will appear here." : "No enquiries match your search or filter."}
               </p>
             )}
-            {filteredLeads.slice(0, visibleCount).map((lead: LeadRecord) => {
+            {data?.leads.map((lead: LeadRecord) => {
               const expanded = expandedLeadId === lead.id;
               return (
                 <article key={lead.id} className={styles.leadCard}>
@@ -220,7 +205,7 @@ export default function DashboardPage() {
             })}
           </div>
 
-          {filteredLeads.length > visibleCount && (
+          {data && data.matching > data.leads.length && data.leads.length < 600 && (
             <button type="button" className={styles.showMore} onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
               Show more enquiries <ArrowRight size={15} />
             </button>

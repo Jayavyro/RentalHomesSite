@@ -1,99 +1,61 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import {
-  classifySource,
-  computePreferredCottage,
-  LeadRecord,
-  readAnalyticsDB,
-  saveAnalyticsDB,
-} from "@/lib/analytics-store";
+import { AUTH_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
+import { createLead, listLeads } from "@/lib/analytics-store";
+import { isRateLimited, tooManyRequests } from "@/lib/rate-limit";
 
-export async function POST(request: Request) {
+const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+
+export async function GET(request: Request) {
+  const cookieStore = await cookies();
+  if (!verifyAdminSession(cookieStore.get(AUTH_COOKIE)?.value)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const body = (await request.json()) as {
-      sessionId?: string;
-      name?: string;
-      email?: string;
-      phone?: string;
-      interest?: string;
-      message?: string;
-      formSource?: string;
-      pagePath?: string;
-      referrer?: string;
-    };
-
-    const name = (body.name || "").trim();
-    const email = (body.email || "").trim();
-    if (!name || !email) {
-      return NextResponse.json({ ok: false, error: "Name and email are required." }, { status: 400 });
-    }
-
-    const db = readAnalyticsDB();
-    const now = new Date().toISOString();
-    const sessionId = (body.sessionId || `sess_anon_${Date.now()}`).trim();
-    const session = db.sessions[sessionId];
-
-    // Determine if the user mentioned or selected 1BHK / 2BHK in the form dropdown
-    const interestText = (body.interest || "General Enquiry").trim();
-    let explicitCottage: "1BHK" | "2BHK" | undefined;
-    if (/1\s*bhk|one[- ]bedroom/i.test(interestText)) explicitCottage = "1BHK";
-    else if (/2\s*bhk|two[- ]bedroom/i.test(interestText)) explicitCottage = "2BHK";
-
-    let lastCottageViewed: "1BHK" | "2BHK" | undefined = explicitCottage;
-    if (session) {
-      for (let i = session.events.length - 1; i >= 0; i--) {
-        if (session.events[i].cottage) {
-          lastCottageViewed = session.events[i].cottage;
-          break;
-        }
-      }
-      if (explicitCottage === "1BHK") session.score1BHK += 35;
-      if (explicitCottage === "2BHK") session.score2BHK += 35;
-      session.preferredCottage = computePreferredCottage(session);
-      session.lastSeen = now;
-      session.events.push({
-        id: `evt_${Date.now()}`,
-        timestamp: now,
-        type: "form_submit",
-        path: body.pagePath || "/contact",
-        label: `Submitted Enquiry via ${body.formSource || "Contact Form"} (${interestText})`,
-        cottage: explicitCottage || (session.preferredCottage !== "Undecided" ? session.preferredCottage : undefined),
-      });
-    }
-
-    const preferredCottage: "1BHK" | "2BHK" | "Undecided" =
-      explicitCottage || (session ? session.preferredCottage : "Undecided");
-
-    const lead: LeadRecord = {
-      id: `lead_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      sessionId,
-      createdAt: now,
-      name,
-      email,
-      phone: (body.phone || "").trim() || undefined,
-      interest: interestText,
-      message: (body.message || "").trim(),
-      formSource: body.formSource || "Contact Page (/contact)",
-      pagePath: body.pagePath || "/contact",
-      referrer: session?.referrer || body.referrer || "Direct",
-      sourceLabel: session?.sourceLabel || classifySource(body.referrer || ""),
-      preferredCottage,
-      likedCottages: session?.likedCottages || (explicitCottage ? [explicitCottage] : []),
-      lastCottageViewed,
-      journeySnapshot: session
-        ? session.events.map((e) => ({ timestamp: e.timestamp, path: e.path, label: e.label }))
-        : [{ timestamp: now, path: body.pagePath || "/contact", label: `Submitted ${body.formSource || "Form"}` }],
-    };
-
-    if (session) {
-      session.submittedLeadIds.push(lead.id);
-    }
-
-    db.leads.unshift(lead);
-    saveAnalyticsDB(db);
-
-    return NextResponse.json({ ok: true, leadId: lead.id });
-  } catch {
-    return NextResponse.json({ ok: false, error: "Could not save enquiry." }, { status: 500 });
+    const params = new URL(request.url).searchParams;
+    const filter = params.get("filter");
+    const page = await listLeads({
+      filter: filter === "1BHK" || filter === "2BHK" || filter === "Undecided" ? filter : undefined,
+      search: text(params.get("q"), 100),
+      limit: Math.min(Math.max(Math.trunc(Number(params.get("limit"))) || 6, 1), 600),
+    });
+    return NextResponse.json(page, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error("Failed to load enquiries", error);
+    return NextResponse.json({ ok: false, error: "Could not load enquiries." }, { status: 500 });
   }
 }
 
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+
+    // Hidden form field that people leave empty and spam bots fill in.
+    if (text(body.website, 200)) return NextResponse.json({ ok: true });
+
+    const name = text(body.name, 120);
+    const email = text(body.email, 200);
+    if (!name || !email) {
+      return NextResponse.json({ ok: false, error: "Name and email are required." }, { status: 400 });
+    }
+    if (await isRateLimited(request, "leads", 5, 10 * 60)) return tooManyRequests();
+
+    const leadId = await createLead({
+      sessionId: text(body.sessionId, 80) || `sess_anon_${crypto.randomUUID()}`,
+      name,
+      email,
+      phone: text(body.phone, 40) || undefined,
+      interest: text(body.interest, 100) || "General Enquiry",
+      message: text(body.message, 4000),
+      formSource: text(body.formSource, 100) || "Contact Page (/contact)",
+      pagePath: text(body.pagePath, 200) || "/contact",
+      referrer: text(body.referrer, 500),
+    });
+
+    return NextResponse.json({ ok: true, leadId });
+  } catch (error) {
+    console.error("Failed to save enquiry", error);
+    return NextResponse.json({ ok: false, error: "Could not save enquiry." }, { status: 500 });
+  }
+}

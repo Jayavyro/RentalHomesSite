@@ -1,9 +1,16 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Script from "next/script";
 import { useEffect } from "react";
 
 const SESSION_KEY = "marietta_session_id";
+// Google Analytics handles traffic reports. It is off until a Measurement ID is set.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+function sendToGoogle(name: string, params: Record<string, string | undefined>) {
+  (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", name, params);
+}
 
 export function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return "";
@@ -95,15 +102,19 @@ export default function AnalyticsTracker() {
         /bedroom|bath|kitchen|living|deck/i.test(rawLabel) &&
         !/back to/i.test(rawLabel);
 
+      sendToGoogle(isRoomSwitch ? "tour_room" : "site_click", { label: rawLabel, cottage });
+      // Only room views feed the visitor summary shown with an enquiry. Other clicks go to Google alone.
+      if (!isRoomSwitch) return;
+
       const sessionId = getOrCreateSessionId();
       void fetch("/api/analytics/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId,
-          type: isRoomSwitch ? "tour_room" : "click",
+          type: "tour_room",
           path: pathname,
-          label: isRoomSwitch ? `Viewed ${rawLabel} in ${cottage || ""} Tour` : `Clicked "${rawLabel}"`,
+          label: `Viewed ${rawLabel} in ${cottage || ""} Tour`,
           cottage,
           device: getDeviceType(),
         }),
@@ -114,6 +125,18 @@ export default function AnalyticsTracker() {
     return () => document.removeEventListener("click", handleClick, { capture: true });
   }, [pathname, activeCottage]);
 
-  return null;
+  if (!GA_ID || pathname.startsWith("/dashboard") || pathname.startsWith("/login")) return null;
+
+  return (
+    <>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+      </Script>
+    </>
+  );
 }
 

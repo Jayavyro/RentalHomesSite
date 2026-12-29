@@ -1,13 +1,9 @@
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 const { spawn } = require("node:child_process");
 
 const base = "http://127.0.0.1:3107";
-const dataFile = path.join(process.cwd(), "data", `integration-check-${process.pid}.json`);
-if (fs.existsSync(dataFile)) throw new Error(`Refusing to overwrite ${dataFile}`);
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3107"], {
-  env: { ...process.env, ANALYTICS_DB_PATH: dataFile },
+  env: process.env,
   stdio: "ignore",
 });
 
@@ -33,8 +29,8 @@ async function post(pathname, body, cookie) {
 
 async function main() {
   await ready();
-  const forged = await fetch(`${base}/api/analytics/stream`, {
-    method: "HEAD", headers: { cookie: "marietta_admin_token=authenticated_marietta_admin" },
+  const forged = await fetch(`${base}/api/leads`, {
+    headers: { cookie: "marietta_admin_token=authenticated_marietta_admin" },
   });
   assert.equal(forged.status, 401);
 
@@ -46,22 +42,35 @@ async function main() {
 
   const dashboard = await fetch(`${base}/dashboard`, { headers: { cookie }, redirect: "manual" });
   assert.equal(dashboard.status, 200);
+  const sessionId = `sess_check_${Date.now()}`;
+  const track = await post("/api/analytics/track", { sessionId, type: "page_view", path: "/cottages/two-bedroom/plan" });
+  assert.equal(track.status, 200);
+  assert.equal((await track.json()).preferredCottage, "2BHK");
+
+  const name = `Integration Check ${Date.now()}`;
   const lead = await post("/api/leads", {
-    name: "Integration Check", email: "check@example.com", interest: "Rental availability",
+    sessionId, name, email: "check@example.com", interest: "Rental availability",
     message: "Test submission", pagePath: "/contact", formSource: "Contact Page (/contact)",
   });
   assert.equal(lead.status, 200);
   const { leadId } = await lead.json();
-  const db = JSON.parse(fs.readFileSync(dataFile, "utf8"));
-  assert(db.leads.some((item) => item.id === leadId && item.name === "Integration Check"));
+  const list = await (await fetch(`${base}/api/leads?q=${encodeURIComponent(name)}`, { headers: { cookie } })).json();
+  assert.equal(list.matching, 1);
+  assert.equal(list.leads[0].id, leadId);
+  assert.equal(list.leads[0].preferredCottage, "2BHK");
+  assert.equal(list.leads[0].journeySnapshot.length, 2);
+  const none = await (await fetch(`${base}/api/leads?q=${encodeURIComponent(name)}&filter=1BHK`, { headers: { cookie } })).json();
+  assert.equal(none.matching, 0);
 
-  const controller = new AbortController();
-  const stream = await fetch(`${base}/api/analytics/stream`, { headers: { cookie }, signal: controller.signal });
-  assert.equal(stream.status, 200);
-  const chunk = await stream.body.getReader().read();
-  assert(new TextDecoder().decode(chunk.value).includes(leadId));
-  controller.abort();
-  console.log("PASS: dashboard guard, login, lead save, and dashboard stream");
+  const spam = await post("/api/leads", { website: "x", name: "Bot", email: "bot@example.com" });
+  assert.equal((await spam.json()).leadId, undefined);
+
+  let limited = false;
+  for (let i = 0; i < 6; i++) {
+    limited ||= (await post("/api/leads", { name, email: "check@example.com" })).status === 429;
+  }
+  assert(limited);
+  console.log("PASS: dashboard guard, login, tracking, lead save and listing, spam trap, and rate limit");
 }
 
 main().catch((error) => {
@@ -69,5 +78,4 @@ main().catch((error) => {
   process.exitCode = 1;
 }).finally(() => {
   server.kill();
-  try { fs.unlinkSync(dataFile); } catch { /* No test file. */ }
 });

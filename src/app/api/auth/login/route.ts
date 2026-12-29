@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
 import { AUTH_COOKIE, createAdminSession, validAdminCredentials } from "@/lib/admin-auth";
+import { isRateLimited, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  try {
+    if (await isRateLimited(request, "login", 10, 15 * 60)) return tooManyRequests();
+  } catch (error) {
+    console.error("Login rate limit check failed", error);
+    return NextResponse.json({ ok: false, error: "Login is temporarily unavailable." }, { status: 503 });
+  }
+
   try {
     const body = (await request.json()) as { email?: string; password?: string };
     const email = body.email || "";
