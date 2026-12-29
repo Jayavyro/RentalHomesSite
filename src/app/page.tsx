@@ -164,15 +164,16 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (phase !== "masterplan" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 760px)").matches) return;
-    const timer = window.setInterval(() => {
+    if (phase !== "masterplan" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // A new countdown after every change, so a view picked by hand also stays for the full time.
+    const timer = window.setTimeout(() => {
       setMasterplanView((current) => {
         const currentIndex = masterplanViews.findIndex((view) => view.id === current);
         return masterplanViews[(currentIndex + 1) % masterplanViews.length].id;
       });
     }, 5000);
-    return () => window.clearInterval(timer);
-  }, [phase]);
+    return () => window.clearTimeout(timer);
+  }, [phase, masterplanView]);
 
   useEffect(() => {
     router.prefetch("/cottages");
