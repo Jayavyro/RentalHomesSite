@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import SiteNav from "../components/SiteNav";
 import MobileSiteNav from "../components/MobileSiteNav";
 import EnquiryForm from "../components/EnquiryForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact · Marietta Mews",
-  description: "Get in touch about cottages, rentals and visiting Marietta Mews in Marietta, Oklahoma.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact · Marietta Mews",
+  "Get in touch about cottages, rentals and visiting Marietta Mews in Marietta, Oklahoma.",
+);
 
 const details = [
   { icon: Mail, label: "Email", value: "hello@mariettamews.com", href: "mailto:hello@mariettamews.com" },
