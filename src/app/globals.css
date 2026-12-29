@@ -66,7 +66,7 @@ button,a { font:inherit; } button { border:0; } a { color:inherit; text-decorati
 .site-plan-lightbox img { display:block; width:min(96vw,1400px); max-height:88svh; height:auto; object-fit:contain; box-shadow:0 24px 80px rgba(0,0,0,.35); }
 .site-plan-lightbox-close { position:absolute; top:22px; right:24px; display:flex; align-items:center; gap:8px; padding:11px 15px; color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:999px; background:rgba(20,29,21,.35); cursor:pointer; font-size:8px; letter-spacing:.16em; text-transform:uppercase; }
 
-@media(max-width:760px){.site-plan-lightbox{display:block;overflow:auto;padding:74px 0 28px}.site-plan-lightbox img{width:145vw;max-width:none;max-height:none;margin:0 auto}}
+@media(max-width:760px){.site-plan-lightbox{padding:74px 8px 44px}.site-plan-lightbox img{width:100%;max-width:100%;max-height:calc(100svh - 118px)}}
 
 
 
