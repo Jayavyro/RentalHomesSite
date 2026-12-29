@@ -5,11 +5,11 @@ import Script from "next/script";
 import { useEffect } from "react";
 
 const SESSION_KEY = "marietta_session_id";
-// Google Analytics handles traffic reports. It is off until a Measurement ID is set.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Google Tag Manager loads Google Analytics. It is off until a container ID is set.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 function sendToGoogle(name: string, params: Record<string, string | undefined>) {
-  (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", name, params);
+  (window as { dataLayer?: unknown[] }).dataLayer?.push({ event: name, ...params });
 }
 
 export function getOrCreateSessionId(): string {
@@ -125,18 +125,15 @@ export default function AnalyticsTracker() {
     return () => document.removeEventListener("click", handleClick, { capture: true });
   }, [pathname, activeCottage]);
 
-  if (!GA_ID || pathname.startsWith("/dashboard") || pathname.startsWith("/login")) return null;
+  if (!GTM_ID || pathname.startsWith("/dashboard") || pathname.startsWith("/login")) return null;
 
   return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-      </Script>
-    </>
+    <Script id="google-tag-manager" strategy="afterInteractive">
+      {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;
+f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+    </Script>
   );
 }
 

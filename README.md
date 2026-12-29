@@ -10,7 +10,7 @@ Put these in `.env.local` on your computer (copy `.env.example`) and in your hos
 | `ADMIN_EMAIL` | Yes | The email you will sign in to the dashboard with. |
 | `ADMIN_PASSWORD` | Yes | A strong password that you choose. |
 | `ADMIN_SESSION_SECRET` | Yes | A random string of 32 characters or more: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `NEXT_PUBLIC_GA_ID` | No | [analytics.google.com](https://analytics.google.com): Admin, Data streams, your web stream, **Measurement ID** (starts with `G-`). Rebuild the site after changing it. |
+| `NEXT_PUBLIC_GTM_ID` | No | [tagmanager.google.com](https://tagmanager.google.com): your container ID (starts with `GTM-`). Add your GA4 tag inside that container. Rebuild the site after changing it. |
 
 Then create the tables once:
 
@@ -27,7 +27,7 @@ The home and contact forms submit to `/api/leads`. Enquiries are saved in Supaba
 
 - **Enquiries** are kept permanently.
 - **Visitor summaries** (page views and tour rooms, at most 40 steps) are deleted after 30 days without a visit, to fit the free plan.
-- **Traffic and click reports** are in Google Analytics, when it is turned on. It uses cookies, so check whether your visitors need a consent notice.
+- **Traffic and click reports** are in Google Analytics, set up through Google Tag Manager. The app sends `site_click` and `tour_room` events with `label` and `cottage`. It uses cookies, so check whether your visitors need a consent notice.
 - **Backups:** Supabase's free plan has none. Export the `leads` table regularly (Table Editor, Export to CSV), or upgrade to Pro. A free project also pauses after a week without use.
 
 To change the database, run `npx supabase migration new <name>`, write the SQL in the new file under `supabase/migrations`, make the matching change in `src/db/schema.ts`, then run `npx supabase db push`.
