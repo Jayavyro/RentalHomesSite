@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import SiteNav from "../../../components/SiteNav";
 import MobileSiteNav from "../../../components/MobileSiteNav";
 import styles from "../../two-bedroom/interior/interior.module.css";
+import { useMobileInteriorPan } from "../../useMobileInteriorPan";
 
 const PLAYBACK_SPEED = 1.3;
 const INITIAL_SLIDE_INDEX = 2; // 0 = Bedroom (far left), 1 = Bath & Laundry (left), 2 = Kitchen & Living (center, video landing), 3 = Outdoor Deck (right)
@@ -87,6 +88,7 @@ function OneBedroomInteriorTour() {
   });
   const reverseStart = useRef(0);
   const showPhoto = mode === "photo";
+  useMobileInteriorPan(showPhoto, slideIndex, scrollRefs);
 
   const centerActiveScroll = useCallback((index: number) => {
     const el = scrollRefs.current[index];

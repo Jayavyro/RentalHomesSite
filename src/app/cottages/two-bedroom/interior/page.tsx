@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import SiteNav from "../../../components/SiteNav";
 import MobileSiteNav from "../../../components/MobileSiteNav";
 import styles from "./interior.module.css";
+import { useMobileInteriorPan } from "../../useMobileInteriorPan";
 
 const PLAYBACK_SPEED = 1.3;
 const INITIAL_SLIDE_INDEX = 1; // 0 = Bedroom (left), 1 = Kitchen (center, video landing), 2 = Living room (right)
@@ -76,6 +77,7 @@ function InteriorTour() {
   });
   const reverseStart = useRef(0);
   const showPhoto = mode === "photo";
+  useMobileInteriorPan(showPhoto, slideIndex, scrollRefs);
 
   const centerActiveScroll = useCallback((index: number) => {
     const el = scrollRefs.current[index];
