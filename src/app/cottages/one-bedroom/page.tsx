@@ -47,10 +47,7 @@ export default function OneBedroomPage() {
         <picture className="one-bedroom-visual">
           <Image src="/media/cottages/one-bedroom-cutout-new.png" alt="Cutaway view of the Marietta Mews one-bedroom cottage showing its bedroom, bathroom, kitchen, living space and deck" width={1678} height={937} priority unoptimized sizes="(max-width: 760px) 102vw, 55vw" />
         </picture>
-        <details className="cottage-visual-info">
-          <summary aria-label="About the one-bedroom reference image">i</summary>
-          <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-        </details>
+        <div className="render-note render-note-dark">This artistic rendering is for illustration only</div>
 
         <aside className="one-bedroom-facts" aria-label="One-bedroom cottage facts">
           <strong>1</strong><span>bedroom</span>

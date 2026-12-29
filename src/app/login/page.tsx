@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BarChart3, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./login.module.css";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@mariettamews.com");
-  const [password, setPassword] = useState("Marietta2026!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -40,17 +40,12 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.ambientGlow} aria-hidden="true" />
-      <div className={styles.gridOverlay} aria-hidden="true" />
-
       <header className={styles.topBar}>
         <div className={styles.brandGroup}>
-          <div className={styles.brandIcon}>
-            <BarChart3 size={16} />
-          </div>
+          <div className={styles.brandIcon} aria-hidden="true">M</div>
           <div>
-            <strong>Marietta Pulse</strong>
-            <span className={styles.badge}>Telemetry &amp; Leads</span>
+            <strong>Marietta Mews</strong>
+            <span className={styles.badge}>Private workspace</span>
           </div>
         </div>
         <Link className={styles.backBtn} href="/#masterplan">
@@ -60,15 +55,10 @@ export default function LoginPage() {
 
       <section className={styles.centerStage}>
         <div className={styles.card}>
-          <div className={styles.cardGlowBar} aria-hidden="true" />
           <div className={styles.cardHeader}>
-            <div className={styles.pillTag}>
-              <Sparkles size={12} /> Admin Workspace
-            </div>
-            <h1>Sign in to your console</h1>
-            <p>
-              Inspect visitor acquisition, 1 BHK vs 2 BHK affinity funnels, and real-time enquiry attribution.
-            </p>
+            <span className={styles.pillTag}>Marietta Mews / Admin</span>
+            <h1>Welcome back.</h1>
+            <p>Sign in to view enquiries and visitor activity.</p>
           </div>
 
           <form className={styles.form} onSubmit={handleSubmit}>
@@ -96,7 +86,7 @@ export default function LoginPage() {
             {error && <div className={styles.error}>{error}</div>}
 
             <button type="submit" disabled={loading}>
-              <span>{loading ? "Opening workspace..." : "Enter Console"}</span>
+              <span>{loading ? "Signing in..." : "Sign in"}</span>
               <ArrowRight size={15} />
             </button>
           </form>
@@ -104,11 +94,7 @@ export default function LoginPage() {
           <div className={styles.cardFooter}>
             <div className={styles.footerRow}>
               <ShieldCheck size={14} />
-              <span>Pre-filled Demo Credentials</span>
-            </div>
-            <div className={styles.credPills}>
-              <code>admin@mariettamews.com</code>
-              <code>Marietta2026!</code>
+              <span>Private admin access</span>
             </div>
           </div>
         </div>

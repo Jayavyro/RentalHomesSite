@@ -69,8 +69,8 @@ export const analyticsEmitter =
 
 analyticsEmitter.setMaxListeners(100);
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "analytics.json");
+const DATA_FILE = process.env.ANALYTICS_DB_PATH || path.join(process.cwd(), "data", "analytics.json");
+const DATA_DIR = path.dirname(DATA_FILE);
 
 function createSeedDatabase(): AnalyticsDatabase {
   const now = Date.now();
@@ -185,31 +185,31 @@ export function readAnalyticsDB(): AnalyticsDatabase {
   if (globalForAnalytics.__mariettaAnalyticsCache) {
     return globalForAnalytics.__mariettaAnalyticsCache;
   }
-  try {
-    if (fs.existsSync(DATA_FILE)) {
-      const raw = fs.readFileSync(DATA_FILE, "utf-8");
-      const parsed = JSON.parse(raw) as AnalyticsDatabase;
-      globalForAnalytics.__mariettaAnalyticsCache = parsed;
-      return parsed;
-    }
-  } catch {
-    // Fallback to seed DB if file read fails
+  if (fs.existsSync(/* turbopackIgnore: true */ DATA_FILE)) {
+    const raw = fs.readFileSync(/* turbopackIgnore: true */ DATA_FILE, "utf-8");
+    const parsed = JSON.parse(raw) as AnalyticsDatabase;
+    globalForAnalytics.__mariettaAnalyticsCache = parsed;
+    return parsed;
   }
-  const seeded = createSeedDatabase();
-  saveAnalyticsDB(seeded);
-  return seeded;
+  const initial = process.env.SEED_DEMO_ANALYTICS === "true"
+    ? createSeedDatabase()
+    : { sessions: {}, leads: [] };
+  saveAnalyticsDB(initial);
+  return initial;
 }
 
 export function saveAnalyticsDB(db: AnalyticsDatabase): void {
-  globalForAnalytics.__mariettaAnalyticsCache = db;
+  const temporaryFile = `${DATA_FILE}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`;
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 2), "utf-8");
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(temporaryFile, JSON.stringify(db, null, 2), "utf-8");
+    fs.renameSync(temporaryFile, DATA_FILE);
   } catch {
-    // Ignore disk write errors in read-only environments; in-memory cache remains active
+    globalForAnalytics.__mariettaAnalyticsCache = undefined;
+    try { fs.unlinkSync(temporaryFile); } catch { /* No temporary file to remove. */ }
+    throw new Error("Could not persist analytics data.");
   }
+  globalForAnalytics.__mariettaAnalyticsCache = db;
   analyticsEmitter.emit("update", db);
 }
 

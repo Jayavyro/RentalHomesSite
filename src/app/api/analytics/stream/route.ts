@@ -1,12 +1,20 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { analyticsEmitter, AnalyticsDatabase, readAnalyticsDB } from "@/lib/analytics-store";
-import { AUTH_COOKIE } from "../../auth/login/route";
+import { AUTH_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
 
-export async function GET(request: Request) {
+async function authorized(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(AUTH_COOKIE)?.value;
-  if (token !== "authenticated_marietta_admin") {
+  return verifyAdminSession(token);
+}
+
+export async function HEAD() {
+  return (await authorized()) ? new Response(null, { status: 204 }) : new Response(null, { status: 401 });
+}
+
+export async function GET(request: Request) {
+  if (!(await authorized())) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 

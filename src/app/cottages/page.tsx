@@ -160,7 +160,7 @@ export default function CottagesPage() {
             <p>Sage siding, a metal roof, dark-framed windows and warm cedar create a calm, cohesive look that belongs in this landscape.</p>
           </div>
           <figure className="cottage-material-image">
-            <Image src="/media/cottages/cottage-materials.png" alt="Cottage material study showing roof, siding, windows, door and foundation" width={2048} height={1143} quality={95} sizes="(max-width: 760px) 100vw, 63vw" />
+            <Image src="/media/cottages/cottage-materials-exploded.webp" alt="Exploded view of a cottage showing the metal roof, wood lap siding, cedar step and concrete foundation" width={1312} height={1199} quality={95} sizes="(max-width: 760px) 100vw, 63vw" />
           </figure>
         </article>
 

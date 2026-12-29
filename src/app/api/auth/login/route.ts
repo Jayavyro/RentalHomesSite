@@ -1,31 +1,32 @@
 import { NextResponse } from "next/server";
-
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@mariettamews.com";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Marietta2026!";
-export const AUTH_COOKIE = "marietta_admin_token";
+import { AUTH_COOKIE, createAdminSession, validAdminCredentials } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as { email?: string; password?: string };
-    const email = (body.email || "").trim().toLowerCase();
-    const password = (body.password || "").trim();
+    const email = body.email || "";
+    const password = body.password || "";
 
-    if (email !== ADMIN_EMAIL.toLowerCase() || password !== ADMIN_PASSWORD) {
+    if (!validAdminCredentials(email, password)) {
       return NextResponse.json(
-        { ok: false, error: "Invalid email or password. Use admin@mariettamews.com / Marietta2026!" },
+        { ok: false, error: "Invalid email or password." },
         { status: 401 }
       );
     }
 
     const response = NextResponse.json({ ok: true });
-    response.cookies.set(AUTH_COOKIE, "authenticated_marietta_admin", {
+    response.cookies.set(AUTH_COOKIE, createAdminSession(), {
       httpOnly: true,
       sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 7,
     });
     return response;
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && (error.message.includes("configured") || error.message.includes("ADMIN_SESSION_SECRET"))) {
+      return NextResponse.json({ ok: false, error: "Admin login is not configured." }, { status: 503 });
+    }
     return NextResponse.json({ ok: false, error: "Bad request" }, { status: 400 });
   }
 }

@@ -61,6 +61,8 @@ export default function Home() {
   const [openLocationFaq, setOpenLocationFaq] = useState<number | null>(0);
 
   const revealMasterplan = useCallback(() => {
+    // The film is only hidden from here on, so stop it or its sound carries on.
+    videoRef.current?.pause();
     activeMomentRef.current = -1;
     setMoment(-1);
     setPhase("reveal");
@@ -73,8 +75,44 @@ export default function Home() {
     video.playbackRate = 1;
     setPhase("film");
     setPlayBlocked(false);
-    try { await video.play(); } catch { setPlayBlocked(true); }
+    // Try with sound first. Browsers that refuse audible autoplay get a muted
+    // film, and the "Play intro with sound" button supplies the needed click.
+    video.muted = false;
+    try {
+      await video.play();
+      setMuted(false);
+    } catch {
+      video.muted = true;
+      setMuted(true);
+      try { await video.play(); } catch { setPlayBlocked(true); }
+    }
   }, []);
+
+  const enableIntroSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
+    setMuted(false);
+    setPlayBlocked(false);
+    setPhase("film");
+    void video.play().catch(() => {
+      video.muted = true;
+      setMuted(true);
+      setPlayBlocked(true);
+    });
+  };
+
+  const toggleIntroSound = () => {
+    if (muted) {
+      enableIntroSound();
+    } else {
+      if (videoRef.current) videoRef.current.muted = true;
+      setMuted(true);
+    }
+  };
 
   useEffect(() => {
     if (phase !== "loading") return;
@@ -233,8 +271,8 @@ export default function Home() {
   return (
     <main className={`experience phase-${phase}${cottageTransition ? " is-cottage-transition" : ""}${lifestyleStage !== "idle" ? " is-lifestyle-open" : ""}`}>
       <video ref={videoRef} className="entry-film" muted={muted} playsInline preload="auto" poster="/media/landscape-poster.jpg" onEnded={revealMasterplan} onError={revealMasterplan} aria-label="A cinematic introduction to Marietta Mews">
-        <source media="(max-width: 767px)" src="/media/entry-video-mobile-hq.mp4" type="video/mp4" />
-        <source src="/media/entry-video-desktop-hq.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/media/entry-video-mobile-hq.mp4?v=score-1" type="video/mp4" />
+        <source src="/media/entry-video-desktop-hq.mp4?v=score-1" type="video/mp4" />
       </video>
       <div className="film-grade" aria-hidden="true" />
 
@@ -245,11 +283,12 @@ export default function Home() {
       </section>
 
       <section className="film-layer" aria-hidden={phase !== "film"}>
-        <header className="film-header"><a className="brand" href="#masterplan"><span>M</span><b>Marietta Mews</b></a><button className="sound-button" type="button" onClick={() => setMuted((value) => !value)}>{muted ? "Sound off" : "Sound on"}<i aria-hidden="true"><em /><em /><em /></i></button></header>
+        <header className="film-header"><a className="brand" href="#masterplan"><span>M</span><b>Marietta Mews</b></a><button className="sound-button" type="button" onClick={toggleIntroSound} aria-pressed={!muted}>{muted ? "Turn sound on" : "Sound on"}<i aria-hidden="true"><em /><em /><em /></i></button></header>
         <div className="cinematic-copy" aria-live="polite">
           {moments.map((item, index) => <div className={`moment ${moment === index ? "is-active" : ""}`} key={item.accent}><span className="moment-kicker">{item.kicker}</span><h1><span className="moment-lead">{item.lead}</span><em>{item.accent}</em></h1></div>)}
         </div>
         <button className="skip-button" type="button" onClick={revealMasterplan}>Skip intro <ArrowUpRight size={13} /></button>
+        {muted && !playBlocked && <button className="sound-invite" type="button" onClick={enableIntroSound}><Play size={15} fill="currentColor" /> Play intro with sound</button>}
         {playBlocked && <button className="play-button" type="button" onClick={startFilm}><Play size={17} fill="currentColor" /> Play film</button>}
         <div className="film-timeline" aria-hidden="true"><i ref={progressBarRef} /></div>
       </section>
@@ -258,10 +297,7 @@ export default function Home() {
         <div className="masterplan-gallery" aria-hidden="true">
           {masterplanViews.map((view) => <Image className={masterplanView === view.id ? "is-active" : ""} key={view.id} src={view.image} alt="" fill priority={view.id === "complete"} quality={100} unoptimized sizes="100vw" />)}
         </div>
-        <details className="masterplan-image-info">
-          <summary aria-label="About the masterplan reference image">i</summary>
-          <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-        </details>
+        <div className="render-note">This artistic rendering is for illustration only</div>
         <div className="masterplan-wash" />
         <header className="site-header">
           <a className="brand desktop-brand" href="#masterplan"><span>M</span><b>Marietta Mews</b></a>
@@ -329,10 +365,7 @@ export default function Home() {
         </section>
         {sitePlanOpen && <div className="site-plan-lightbox" role="dialog" aria-modal="true" aria-label="Detailed site plan">
           <button className="site-plan-lightbox-close" type="button" onClick={() => setSitePlanOpen(false)}>Close <X size={15} /></button>
-          <details className="site-plan-lightbox-info">
-            <summary aria-label="About the site plan reference image">i</summary>
-            <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-          </details>
+          <div className="render-note">This artistic rendering is for illustration only</div>
           <Image src="/media/site-plan.png" alt="Detailed site plan of the Marietta Mews community" width={4096} height={3151} quality={100} sizes="96vw" />
         </div>}
 
@@ -340,19 +373,13 @@ export default function Home() {
           <article className="residence-card">
             <Image src="/media/cottage-exterior.jpg" alt="A Marietta Mews cottage surrounded by gardens" fill quality={95} sizes="(max-width: 760px) 100vw, 50vw" />
             <div className="residence-shade" />
-            <details className="residence-info">
-              <summary aria-label="About the cottage exterior">i</summary>
-              <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-            </details>
+            <div className="render-note">This artistic rendering is for illustration only</div>
             <div className="residence-copy"><div className="section-kicker light">Your own retreat</div><h2>A little space<br />to call yours.</h2><p>Thoughtful proportions, a private outdoor edge and everything you need—nothing you do not.</p><Link href="/cottages">Discover the cottages <ArrowUpRight size={14} /></Link></div>
           </article>
           <article className="residence-card">
             <Image src="/media/cottage-interior.jpg" alt="Warm, light-filled cottage interior" fill quality={95} sizes="(max-width: 760px) 100vw, 50vw" />
             <div className="residence-shade" />
-            <details className="residence-info">
-              <summary aria-label="About the cottage interior">i</summary>
-              <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-            </details>
+            <div className="render-note">This artistic rendering is for illustration only</div>
             <div className="residence-copy"><div className="section-kicker light">Made for living</div><h2>Small footprint.<br />Full feeling.</h2><p>Natural textures and light-filled rooms make space for the moments that matter.</p><Link href="/cottages">Explore rentals <ArrowUpRight size={14} /></Link></div>
           </article>
         </section>

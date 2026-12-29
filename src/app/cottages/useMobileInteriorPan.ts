@@ -1,11 +1,22 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 
-/** Gently reveal the sides of the active interior photo on narrow screens. */
+/** How far the pan travels, as fractions of the full image width. */
+export type PanBounds = readonly [start: number, end: number];
+
+const FULL_WIDTH: PanBounds = [0, 1];
+const FULL_SWEEP_MS = 6500;
+const RESUME_AFTER_MS = 3000;
+
+/**
+ * Plays a wide image on narrow screens: from the center to the right edge,
+ * across to the left edge, and back. Touching it pauses the pan for a moment.
+ */
 export function useMobileInteriorPan(
   active: boolean,
   slideIndex: number,
-  scrollRefs: RefObject<(HTMLDivElement | null)[]>,
+  scrollRefs: RefObject<(HTMLElement | null)[]>,
+  bounds: PanBounds = FULL_WIDTH,
 ) {
   useEffect(() => {
     if (!active) return;
@@ -19,29 +30,30 @@ export function useMobileInteriorPan(
 
     let frame = 0;
     let timeout = 0;
-    let stopped = false;
     let legStart = 0;
+    let duration = 0;
     let from = 0;
     let toRight = true;
 
-    const stop = () => {
-      stopped = true;
-      window.clearTimeout(timeout);
-      window.cancelAnimationFrame(frame);
+    const range = () => {
+      const edge = Math.max(0, element.scrollWidth - element.clientWidth);
+      const left = Math.min(edge, bounds[0] * element.scrollWidth);
+      const right = Math.max(left, Math.min(edge, bounds[1] * element.scrollWidth - element.clientWidth));
+      return { left, right };
     };
 
     const pan = (time: number) => {
-      if (stopped) return;
-      const edge = element.scrollWidth - element.clientWidth;
-      if (edge <= 0) return;
+      const { left, right } = range();
+      if (right - left < 1) return;
+      const target = toRight ? right : left;
 
       if (!legStart) {
         legStart = time;
         from = element.scrollLeft;
+        // Keep the same speed however much of the width is left to cover.
+        duration = Math.max(2000, (FULL_SWEEP_MS * Math.abs(target - from)) / (right - left));
       }
 
-      const target = toRight ? edge : 0;
-      const duration = toRight && from > 0 ? 4000 : 6500;
       const progress = Math.min((time - legStart) / duration, 1);
       const eased = (1 - Math.cos(progress * Math.PI)) / 2;
       element.scrollLeft = from + (target - from) * eased;
@@ -53,22 +65,34 @@ export function useMobileInteriorPan(
       frame = window.requestAnimationFrame(pan);
     };
 
-    // The opening film finishes just before the photo crossfade completes.
-    timeout = window.setTimeout(() => {
-      if (!stopped && element.scrollWidth > element.clientWidth) {
-        frame = window.requestAnimationFrame(pan);
-      }
-    }, 1200);
+    const stop = () => {
+      window.clearTimeout(timeout);
+      window.cancelAnimationFrame(frame);
+    };
 
-    element.addEventListener("pointerdown", stop);
-    element.addEventListener("touchstart", stop, { passive: true });
-    element.addEventListener("wheel", stop, { passive: true });
+    const playAfter = (delay: number, prepare?: () => void) => {
+      stop();
+      timeout = window.setTimeout(() => {
+        prepare?.();
+        legStart = 0;
+        frame = window.requestAnimationFrame(pan);
+      }, delay);
+    };
+
+    const pause = () => playAfter(RESUME_AFTER_MS);
+
+    // Waits out the crossfade from the opening film, then starts from the center.
+    playAfter(1200, () => {
+      const { left, right } = range();
+      element.scrollLeft = (left + right) / 2;
+    });
+
+    const events = ["pointerdown", "touchstart", "touchmove", "wheel"] as const;
+    events.forEach((name) => element.addEventListener(name, pause, { passive: true }));
 
     return () => {
       stop();
-      element.removeEventListener("pointerdown", stop);
-      element.removeEventListener("touchstart", stop);
-      element.removeEventListener("wheel", stop);
+      events.forEach((name) => element.removeEventListener(name, pause));
     };
-  }, [active, slideIndex, scrollRefs]);
+  }, [active, slideIndex, scrollRefs, bounds]);
 }

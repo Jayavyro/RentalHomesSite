@@ -48,10 +48,7 @@ export default function TwoBedroomPage() {
         <picture className="one-bedroom-visual">
           <Image src="/media/cottages/two-bedroom-cutout-desktop.webp" alt={imageAlt} width={1774} height={887} priority unoptimized sizes="(max-width: 760px) 102vw, 55vw" />
         </picture>
-        <details className="cottage-visual-info">
-          <summary aria-label="About the two-bedroom reference image">i</summary>
-          <div><b>This is a reference image</b><span>For visual reference only.</span></div>
-        </details>
+        <div className="render-note render-note-dark">This artistic rendering is for illustration only</div>
 
         <aside className="one-bedroom-facts" aria-label="Two-bedroom cottage facts">
           <strong>2</strong><span>bedrooms</span>

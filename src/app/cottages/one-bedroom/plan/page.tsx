@@ -5,6 +5,7 @@ import SiteNav from "../../../components/SiteNav";
 import MobileSiteNav from "../../../components/MobileSiteNav";
 import EnquiryForm from "../../../components/EnquiryForm";
 import styles from "../../two-bedroom/plan/plan-fullscreen.module.css";
+import AutoPanScene from "../../AutoPanScene";
 
 // Room notes describe what is shown in the one-bedroom cottage plan drawing.
 const rooms = [
@@ -52,6 +53,9 @@ const pinPositions = [
   { label: "Deck", left: "83%", top: "71%" },
 ];
 
+// Where the cottage starts and ends within the plan drawing.
+const PAN_BOUNDS = [0.07, 0.96] as const;
+
 export default function OneBedroomPlanPage() {
   return (
     <main className={`${styles.page} ${styles.oneBedroomPlan}`}>
@@ -63,7 +67,7 @@ export default function OneBedroomPlanPage() {
       </header>
 
       <div className={styles.stage}>
-        <section className={styles.scene} aria-label="One-bedroom cottage plan">
+        <AutoPanScene className={styles.scene} label="One-bedroom cottage plan" bounds={PAN_BOUNDS}>
           <div className={styles.map}>
             <Image
               src="/media/cottages/one-bedroom-plan-hq.webp"
@@ -83,7 +87,7 @@ export default function OneBedroomPlanPage() {
               </span>
             ))}
           </div>
-        </section>
+        </AutoPanScene>
         <Link className={styles.back} href="/cottages/one-bedroom"><ArrowLeft size={14} /> Back to cottage</Link>
         <Link className={styles.next} href="/cottages/one-bedroom/interior">Take interior tour <Play size={13} fill="currentColor" /></Link>
       </div>

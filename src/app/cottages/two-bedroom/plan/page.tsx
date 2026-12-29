@@ -5,6 +5,7 @@ import SiteNav from "../../../components/SiteNav";
 import MobileSiteNav from "../../../components/MobileSiteNav";
 import EnquiryForm from "../../../components/EnquiryForm";
 import styles from "./plan-fullscreen.module.css";
+import AutoPanScene from "../../AutoPanScene";
 
 // Room notes describe only what is shown in the plan drawing.
 const rooms = [
@@ -26,6 +27,9 @@ const included = [
   "Laundry space for a stacked washer and dryer (optional)",
 ];
 
+// Where the cottage starts and ends within the plan drawing.
+const PAN_BOUNDS = [0.05, 0.99] as const;
+
 export default function TwoBedroomPlanPage() {
   return (
     <main className={styles.page}>
@@ -37,12 +41,12 @@ export default function TwoBedroomPlanPage() {
       </header>
 
       <div className={styles.stage}>
-        <section className={styles.scene} aria-label="Two-bedroom cottage plan">
+        <AutoPanScene className={styles.scene} label="Two-bedroom cottage plan" bounds={PAN_BOUNDS}>
           <div className={styles.map}>
             <Image src="/media/cottages/two-bedroom-plan.webp" alt="Overhead view of the two-bedroom cottage plan" fill priority unoptimized sizes="100vw" />
             <span className="plan-label bed-one">Bedroom 01</span><span className="plan-label bathroom">Bath</span><span className="plan-label bed-two">Bedroom 02</span><span className="plan-label utility">Laundry</span><span className="plan-label kitchen">Kitchen</span><span className="plan-label living">Living</span><span className="plan-label deck">Deck</span>
           </div>
-        </section>
+        </AutoPanScene>
         <Link className={styles.back} href="/cottages/two-bedroom"><ArrowLeft size={14} /> Back to cottage</Link>
         <Link className={styles.next} href="/cottages/two-bedroom/interior">Take interior tour <Play size={13} fill="currentColor" /></Link>
       </div>

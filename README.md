@@ -1,4 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the Marietta Mews website and admin dashboard.
+
+## Enquiries and admin login
+
+The home and contact forms submit to `/api/leads`. Successful submissions are saved to the analytics data file and appear in the dashboard's **Form Attribution** tab. Visit `/login` to sign in.
+
+Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` as server environment variables. Copy `.env.example` to `.env.local` for local development and replace the sample values. Keep `.env.local` private. The login page never shows or pre-fills the password.
+
+The data file defaults to `data/analytics.json`. Set `ANALYTICS_DB_PATH` to an absolute path on a persistent writable volume in deployment. A read-only or ephemeral deployment cannot safely retain enquiries in this file store; the form returns an error when a write fails. For a multi-instance deployment, use a shared database backend before accepting production enquiries.
+
+The checked-in `data/analytics.json` includes demo analytics records. New installations with no data file start empty unless `SEED_DEMO_ANALYTICS=true` is set.
 
 ## Getting Started
 
