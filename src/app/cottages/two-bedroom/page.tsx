@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Expand, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Expand, Menu, Play, X } from "lucide-react";
 import { useState } from "react";
 import SiteNav from "../../components/SiteNav";
 import EnquiryForm from "../../components/EnquiryForm";
@@ -41,7 +41,7 @@ export default function TwoBedroomPage() {
           <span>Two restful bedrooms sit beside an open kitchen and living space, with a deck that brings the outdoors into everyday life.</span>
           <div className="two-bedroom-actions">
             <Link className="two-bedroom-see-plan" href="/cottages/two-bedroom/plan">See plan <Expand size={13} /></Link>
-            <a href="mailto:hello@mariettamews.com?subject=Two-bedroom%20cottage%20enquiry">Ask about availability <ArrowUpRight size={13} /></a>
+            <Link href="/cottages/two-bedroom/interior"><span className="tour-label-full">Take Interior Tour</span><span className="tour-label-short">Tour Inside</span> <Play size={13} fill="currentColor" /></Link>
           </div>
         </div>
 

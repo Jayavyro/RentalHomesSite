@@ -246,7 +246,7 @@
     "sess_mwx9jjow_zcc2y": {
       "sessionId": "sess_mwx9jjow_zcc2y",
       "firstSeen": "2026-11-26T08:00:57.465Z",
-      "lastSeen": "2026-12-29T14:38:15.460Z",
+      "lastSeen": "2026-12-29T15:23:10.368Z",
       "referrer": "Direct",
       "sourceLabel": "Direct",
       "landingPage": "/",
@@ -258,66 +258,6 @@
       "score2BHK": 485,
       "preferredCottage": "1BHK",
       "events": [
-        {
-          "id": "evt_1798121478112_w099",
-          "timestamp": "2026-12-24T14:11:18.112Z",
-          "type": "tour_room",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Viewed Kitchen in 2BHK Tour",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1798121480451_pzhg",
-          "timestamp": "2026-12-24T14:11:20.451Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom/interior",
-          "label": "Clicked \"Back to the plan\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1798121486222_urfo",
-          "timestamp": "2026-12-24T14:11:26.221Z",
-          "type": "page_view",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Opened 2 BHK Floor Plan",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1798121489664_sd39",
-          "timestamp": "2026-12-24T14:11:29.664Z",
-          "type": "click",
-          "path": "/cottages/two-bedroom/plan",
-          "label": "Clicked \"Design & Layout\"",
-          "cottage": "2BHK"
-        },
-        {
-          "id": "evt_1798121490082_a1qi",
-          "timestamp": "2026-12-24T14:11:30.082Z",
-          "type": "page_view",
-          "path": "/",
-          "label": "Viewed Masterplan Home (/)"
-        },
-        {
-          "id": "evt_1798121501237_edqk",
-          "timestamp": "2026-12-24T14:11:41.237Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"LifestyleA landscaped fountain at the heart of everyday community life.\""
-        },
-        {
-          "id": "evt_1798121513811_slfj",
-          "timestamp": "2026-12-24T14:11:53.811Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Next\""
-        },
-        {
-          "id": "evt_1798121523440_m066",
-          "timestamp": "2026-12-24T14:12:03.439Z",
-          "type": "click",
-          "path": "/",
-          "label": "Clicked \"Next\""
-        },
         {
           "id": "evt_1798121525671_axe8",
           "timestamp": "2026-12-24T14:12:05.671Z",
@@ -825,6 +765,62 @@
         {
           "id": "evt_1798555095345_iqul",
           "timestamp": "2026-12-29T14:38:15.345Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1798557742292_90n3",
+          "timestamp": "2026-12-29T15:22:22.292Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1798557762843_zi3q",
+          "timestamp": "2026-12-29T15:22:42.843Z",
+          "type": "page_view",
+          "path": "/",
+          "label": "Viewed Masterplan Home (/)"
+        },
+        {
+          "id": "evt_1798557762893_gu3a",
+          "timestamp": "2026-12-29T15:22:42.892Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Sound on\""
+        },
+        {
+          "id": "evt_1798557763192_qssh",
+          "timestamp": "2026-12-29T15:22:43.192Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Skip intro\""
+        },
+        {
+          "id": "evt_1798557767785_kzzw",
+          "timestamp": "2026-12-29T15:22:47.785Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Open plan\""
+        },
+        {
+          "id": "evt_1798557770762_xqyv",
+          "timestamp": "2026-12-29T15:22:50.762Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Close\""
+        },
+        {
+          "id": "evt_1798557778183_aszq",
+          "timestamp": "2026-12-29T15:22:58.183Z",
+          "type": "click",
+          "path": "/",
+          "label": "Clicked \"Login\""
+        },
+        {
+          "id": "evt_1798557790368_rzf1",
+          "timestamp": "2026-12-29T15:23:10.368Z",
           "type": "page_view",
           "path": "/",
           "label": "Viewed Masterplan Home (/)"

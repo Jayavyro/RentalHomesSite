@@ -968,6 +968,7 @@ button,a { font:inherit; } button { border:0; } a { color:inherit; text-decorati
 .two-bedroom-actions button{color:#f9f0e6;background:#354439;border-color:#354439}
 .two-bedroom-actions .two-bedroom-see-plan{color:#f9f0e6;background:#354439;border-color:#354439}
 .two-bedroom-actions button:hover{background:#4a5a4b}
+.two-bedroom-actions .tour-label-short{display:none}
 .two-bedroom-tour{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,38px);background:rgba(19,28,21,.86);backdrop-filter:blur(8px)}
 .two-bedroom-tour-panel{display:flex;flex-direction:column;width:min(1500px,100%);max-height:100%;padding:clamp(15px,2vw,28px);border:1px solid rgba(255,255,255,.22);background:#f9f0e6;overflow:auto}
 .two-bedroom-tour-head{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#665642;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
@@ -996,6 +997,8 @@ button,a { font:inherit; } button { border:0; } a { color:inherit; text-decorati
   .two-bedroom-page .one-bedroom-copy{top:14%}
   .two-bedroom-page .one-bedroom-visual{top:45%}
   .two-bedroom-actions{margin-top:18px}
+  .two-bedroom-actions .tour-label-full{display:none}
+  .two-bedroom-actions .tour-label-short{display:inline}
   .two-bedroom-actions button,.two-bedroom-actions a{min-height:36px;padding:9px 12px;font-size:7px}
   .two-bedroom-tour-panel{height:min(90svh,730px)}
   .two-bedroom-tour-image{overflow-x:auto}
