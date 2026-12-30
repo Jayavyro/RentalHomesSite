@@ -73,6 +73,7 @@ export default function CottagesPage() {
           />
         </div>
         <div className="cottage-scene-shade" aria-hidden="true" />
+        <div className="render-note">This artistic rendering is for illustration only</div>
 
         <header className="cottage-header">
           <button className="cottage-brand" type="button" onClick={returnToMasterplan} aria-label="Return to the master plan"><span>M</span><b>Marietta Mews</b></button>
@@ -133,6 +134,7 @@ export default function CottagesPage() {
         <article className="cottage-detail-row cottage-layout-row" id="exterior">
           <figure className="cottage-detail-image">
             <Image src="/media/cottages/cottage-exterior.jpg" alt="Sage green cottage with a metal roof, garden and outdoor seating" width={2752} height={1536} quality={95} unoptimized sizes="(max-width: 760px) 100vw, 52vw" />
+            <figcaption className="render-caption">This artistic rendering is for illustration only</figcaption>
           </figure>
           <div className="cottage-detail-copy">
             <span>01 / Outside in</span>
@@ -144,6 +146,7 @@ export default function CottagesPage() {
         <article className="cottage-detail-row is-reversed cottage-layout-row" id="plan">
           <figure className="cottage-detail-image cottage-plan-image">
             <Image src="/media/cottages/cottage-floor-plan.jpg" alt="One-bedroom cottage floor plan with an open kitchen and living room" width={2752} height={1536} quality={95} unoptimized sizes="(max-width: 760px) 100vw, 52vw" />
+            <figcaption className="render-caption">This artistic rendering is for illustration only</figcaption>
           </figure>
           <div className="cottage-detail-copy">
             <span>02 / One-bedroom plan</span>
@@ -161,6 +164,7 @@ export default function CottagesPage() {
           </div>
           <figure className="cottage-material-image">
             <Image src="/media/cottages/cottage-materials-exploded.webp" alt="Exploded view of a cottage showing the metal roof, wood lap siding, cedar step and concrete foundation" width={1312} height={1199} quality={95} sizes="(max-width: 760px) 100vw, 63vw" />
+            <figcaption className="render-caption">This artistic rendering is for illustration only</figcaption>
           </figure>
         </article>
 
