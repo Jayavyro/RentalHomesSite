@@ -56,7 +56,7 @@ export default function OneBedroomPage() {
         </aside>
 
         <div className="one-bedroom-feature-strip" aria-label="Plan features">
-          <span><b>01</b> Living lounge</span><span><b>02</b> Full kitchen</span><span><b>03</b> Private suite</span><span><b>04</b> Outdoor deck</span>
+          <span><b>01</b> Living lounge</span><span><b>02</b>kitchen</span><span><b>03</b> Private suite</span><span><b>04</b> Outdoor deck</span>
         </div>
 
         <Link className="one-bedroom-back" href="/cottages"><ArrowLeft size={13} /> Back to cottages</Link>
